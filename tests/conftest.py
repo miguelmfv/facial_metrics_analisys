@@ -25,8 +25,8 @@ from vizo_rosto.modelo_armacao import ModeloFormatoArmacao
 
 RAIZ = Path(__file__).resolve().parent.parent
 CSV_TESTE = RAIZ / "arquivos_csv" / "faces-teste-supervisionado-formato-rosto.csv"
-JOBLIB = RAIZ / "modelos" / "modelo_formato_rosto_sem_linhas_branco.joblib"
-JOBLIB_ARMACAO = RAIZ / "modelos" / "modelo_formato_armacao.joblib"
+JOBLIB = RAIZ / "modelos" / "modelo_formato_rosto_rotulagem_manual.joblib"
+JOBLIB_ARMACAO = RAIZ / "modelos" / "modelo_formato_armacao_base_limpa_onehot.joblib"
 
 
 @pytest.fixture(scope="session")

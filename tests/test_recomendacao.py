@@ -46,13 +46,17 @@ from vizo_rosto.recomendacao import (
 # mudou de logica (proibido por D-50) ou o modelo de rosto foi substituido
 # (proibido por D-48). Nos dois casos e defeito, nao melhoria. D-79 trocou a
 # SEGUNDA etapa; estes numeros sao da primeira e tem de continuar iguais.
+# Linha-base do artefato servido, medida sobre a primeira linha do CSV de
+# teste supervisionado. Os valores anteriores eram do artefato de 4 classes com
+# rotulo herdado do diretorio; estes sao da rotulagem revisada.
 PRIMEIRA_LINHA_ESPERADA = {
-    "formato": "diamante",
+    "formato": "coracao",
     "probabilidades": {
-        "diamante": 0.508,
-        "oval": 0.313,
-        "quadrado": 0.108,
-        "redondo": 0.071,
+        "coracao": 0.499,
+        "losango": 0.296,
+        "oval": 0.111,
+        "redondo": 0.067,
+        "quadrado": 0.028,
     },
 }
 
@@ -288,7 +292,7 @@ def test_para_dicionario_e_serializavel_e_mostra_as_duas_etapas(
 
     assert "descritivo" in d["formato_rosto"]["natureza"]
     assert "classificador" in d["formatos_armacao"]["natureza"]
-    assert len(d["formato_rosto"]["probabilidades"]) == 4
+    assert len(d["formato_rosto"]["probabilidades"]) == 5
     assert len(d["formatos_armacao"]["ranking"]) == len(modelo_armacao.classes)
     assert d["formatos_armacao"]["ranking"][0]["posicao"] == 1
     assert isinstance(d["formatos_armacao"]["ranking"][0]["probabilidade"], float)

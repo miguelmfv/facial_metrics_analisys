@@ -34,6 +34,7 @@ from vizo_rosto.modelo_armacao import (
     CLASSES_ESPERADAS_ARMACAO,
     CONJUNTOS_ENTRADA,
     PREFIXO_PROB_ROSTO,
+    PREFIXO_ROSTO_ONEHOT,
     ModeloFormatoArmacao,
     ProbabilidadeDeRostoAusenteError,
 )
@@ -58,7 +59,9 @@ class SemProba:
 def test_o_artefato_declara_o_que_ele_e(modelo_armacao: ModeloFormatoArmacao) -> None:
     assert modelo_armacao.conjunto_entrada in CONJUNTOS_ENTRADA
     assert modelo_armacao.classes == CLASSES_ESPERADAS_ARMACAO
-    assert modelo_armacao.alvo == "source_type"
+    # `frame_shape` no artefato da base filtrada por visagismo; era
+    # `source_type` quando o rotulo vinha do nome do diretorio do dataset.
+    assert modelo_armacao.alvo in ("frame_shape", "source_type")
     assert len(modelo_armacao.features) == len(set(modelo_armacao.features)), (
         "nome de coluna repetido na lista de features do artefato"
     )
@@ -72,8 +75,18 @@ def test_o_conjunto_de_entrada_bate_com_as_colunas(
         assert not modelo_armacao.colunas_de_rosto
     else:
         assert modelo_armacao.colunas_de_rosto
+        # O prefixo depende do conjunto declarado, e um artefato usa UM dos
+        # dois, nunca os dois: `p_rosto_*` leva a distribuicao inteira,
+        # `rosto_eh_*` leva so o vencedor em one-hot. `carregar_armacao`
+        # recusa a mistura, e aqui se prova que o nome das colunas conta a
+        # mesma historia que o campo `conjunto_entrada`.
+        esperado = (
+            PREFIXO_ROSTO_ONEHOT
+            if modelo_armacao.conjunto_entrada.endswith("rosto_onehot")
+            else PREFIXO_PROB_ROSTO
+        )
         assert all(
-            nome.startswith(PREFIXO_PROB_ROSTO) for nome in modelo_armacao.colunas_de_rosto
+            nome.startswith(esperado) for nome in modelo_armacao.colunas_de_rosto
         )
     assert modelo_armacao.usa_probabilidades_de_rosto == bool(modelo_armacao.colunas_de_rosto)
 
@@ -329,28 +342,44 @@ def test_probabilidade_de_rosto_diferente_muda_o_ranking(
 ) -> None:
     """Prova que a saida da etapa 1 realmente entra na etapa 2 (D-80).
 
-    Se as colunas ``p_rosto_*`` fossem ignoradas pelo estimador, duas chamadas
-    com as mesmas features e previsoes de rosto diferentes dariam exatamente o
+    Se as colunas de rosto fossem ignoradas pelo estimador, duas chamadas com
+    as mesmas features e previsoes de rosto diferentes dariam exatamente o
     mesmo vetor de probabilidades. O teste procura um par de rostos reais em
     que elas diferem.
+
+    **O que conta como "previsao diferente" depende do conjunto de entrada**, e
+    e por isso que este teste tem dois caminhos. Com `p_rosto_*`, entra a
+    distribuicao inteira, e basta que as probabilidades difiram. Com
+    `rosto_eh_*`, entra apenas o vencedor: duas distribuicoes diferentes com o
+    MESMO argmax produzem a mesma linha de entrada e, corretamente, o mesmo
+    ranking. Procurar ali por probabilidades diferentes acusaria um defeito que
+    nao existe.
     """
     if not modelo_armacao.usa_probabilidades_de_rosto:
-        pytest.skip("este artefato nao usa probabilidades de rosto")
+        pytest.skip("este artefato nao usa a previsao de rosto na entrada")
+
+    so_o_vencedor = modelo_armacao.conjunto_entrada.endswith("rosto_onehot")
 
     features = calcular_features(df_teste.iloc[0])
     primeira = modelo.prever(features)
     outra: Any = None
     for i in range(1, len(df_teste)):
         candidata = modelo.prever(calcular_features(df_teste.iloc[i]))
-        if candidata.probabilidades != primeira.probabilidades:
+        if so_o_vencedor:
+            diferente = candidata.formato != primeira.formato
+        else:
+            diferente = candidata.probabilidades != primeira.probabilidades
+        if diferente:
             outra = candidata
             break
-    assert outra is not None, "as 78 linhas deram a mesma distribuicao de rosto"
+    assert outra is not None, (
+        "nenhuma das 78 linhas deu previsao de rosto diferente da primeira"
+    )
 
     com_a = modelo_armacao.ranquear(features, primeira).probabilidades
     com_b = modelo_armacao.ranquear(features, outra).probabilidades
     assert com_a != com_b, (
-        "trocar a previsao de rosto nao mudou nada: as colunas p_rosto_* nao estao "
+        "trocar a previsao de rosto nao mudou nada: as colunas de rosto nao estao "
         "entrando no classificador de armacao"
     )
 

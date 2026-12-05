@@ -48,7 +48,7 @@ def test_carrega_sem_aviso_de_versao(raiz: Path) -> None:
     quebra o teste. E esse o ponto: este teste e a guarda de regressao contra
     alguem subir a versao de scikit-learn sem refazer a verificacao.
     """
-    caminho = raiz / "modelos" / "modelo_formato_rosto_sem_linhas_branco.joblib"
+    caminho = raiz / "modelos" / "modelo_formato_rosto_rotulagem_manual.joblib"
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         modelo = carregar(caminho)
@@ -56,11 +56,19 @@ def test_carrega_sem_aviso_de_versao(raiz: Path) -> None:
 
 
 def test_contrato_do_artefato(modelo: ModeloFormatoRosto) -> None:
-    assert modelo.classes == ("diamante", "oval", "quadrado", "redondo")
+    # Cinco, desde a rotulagem revisada em Label Studio. Sao duas mudancas de
+    # vocabulario e nao uma: `diamante` passou a se chamar `losango`, e
+    # `coracao` e classe nova. Literal de proposito -- `CLASSES_ESPERADAS`
+    # acompanharia um erro de digitacao no codigo sem reclamar.
+    assert modelo.classes == ("coracao", "losango", "oval", "quadrado", "redondo")
     assert len(modelo.features) == 29
     assert modelo.features[0] == "h_w"
     assert modelo.features[-1] == "olhos_larg"
-    assert modelo.alvo == "source_type"
+    # `rotulo_validado` e a coluna que a rotulagem em Label Studio gravou; era
+    # `source_type` quando o rotulo vinha do nome do diretorio do dataset. O
+    # nome do alvo nao entra em previsao nenhuma -- esta aqui porque e o que
+    # identifica DE ONDE veio o rotulo com que o artefato foi treinado.
+    assert modelo.alvo == "rotulo_validado"
 
 
 def test_preve_e_devolve_as_quatro_probabilidades(
@@ -89,7 +97,7 @@ def test_top_devolve_os_n_mais_provaveis(modelo: ModeloFormatoRosto, linha_csv: 
     previsao = modelo.prever(calcular_features(linha_csv))
     assert previsao.top(1) == [previsao.formato]
     assert len(previsao.top(2)) == 2
-    assert previsao.top(4) == list(previsao.probabilidades)
+    assert previsao.top(5) == list(previsao.probabilidades)
     with pytest.raises(ValueError):
         previsao.top(0)
 
@@ -196,7 +204,7 @@ def test_rejeita_modelo_de_armacao_no_lugar_do_de_rosto(
 
 
 def test_rejeita_estimador_sem_predict_proba(tmp_path: Path) -> None:
-    """D-49 exige as probabilidades das 4 classes, nao so o top1."""
+    """D-49 exige as probabilidades de TODAS as classes, nao so o top1."""
 
     caminho = tmp_path / "so-predict.joblib"
     joblib.dump(

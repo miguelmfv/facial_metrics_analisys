@@ -488,7 +488,7 @@ def test_para_dicionario_continua_levando_a_incerteza_que_o_contrato_nao_leva(
     D-66, a auditoria do TCC fica sem os numeros e este teste quebra.
     """
     d = recomendar(linha_csv, modelo, modelo_armacao).para_dicionario()
-    assert len(d["formato_rosto"]["probabilidades"]) == 4
+    assert len(d["formato_rosto"]["probabilidades"]) == 5
     assert isinstance(d["formato_rosto"]["confianca"], float)
     assert isinstance(d["formato_rosto"]["margem_1o_2o"], float)
     assert isinstance(d["formatos_armacao"]["confianca"], float)
