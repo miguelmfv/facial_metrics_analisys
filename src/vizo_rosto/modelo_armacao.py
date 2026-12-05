@@ -2,8 +2,13 @@
 
 Este modulo e a segunda etapa da cadeia aprendida::
 
-    medicao -> 29 features -> classificador de ROSTO -> p_rosto_*
+    medicao -> 29 features -> classificador de ROSTO -> p_rosto_* / rosto_eh_*
             -> classificador de ARMACAO -> ranking dos formatos de armacao
+
+O que a primeira etapa entrega a segunda depende do conjunto de entrada gravado
+no artefato (D-80): a distribuicao inteira (``p_rosto_*``) ou so o vencedor em
+one-hot (``rosto_eh_*``). O artefato servido hoje e o segundo, por ser o de
+maior acuracia medida; ver :data:`CONJUNTOS_ENTRADA`.
 
 Ele e irmao de :mod:`vizo_rosto.modelo` e repete de proposito as mesmas travas:
 contrato de features conferido na previsao, recusa de valor nao finito (D-56) e
@@ -47,6 +52,7 @@ __all__ = [
     "CLASSES_ESPERADAS_ARMACAO",
     "CONJUNTOS_ENTRADA",
     "PREFIXO_PROB_ROSTO",
+    "PREFIXO_ROSTO_ONEHOT",
     "FormatoArmacao",
     "ModeloFormatoArmacao",
     "PrevisaoArmacao",
@@ -60,6 +66,16 @@ __all__ = [
 #: agora e as tabelas da monografia falam a mesma lingua.
 PREFIXO_PROB_ROSTO: str = "p_rosto_"
 
+#: Prefixo das colunas **one-hot** do formato de rosto previsto (``rosto_top1``)
+#: dentro da entrada do classificador de armacao.
+#:
+#: Deliberadamente diferente de :data:`PREFIXO_PROB_ROSTO`. Se o one-hot usasse
+#: o mesmo nome, este pacote carregaria o artefato one-hot e lhe serviria as
+#: probabilidades moles -- uma entrada que ele nunca viu no treino -- sem
+#: reclamar de nada. O nome separado transforma um erro silencioso em recusa na
+#: carga. E o mesmo nome que ``treinar_modelo_armacao_base_limpa.py`` grava.
+PREFIXO_ROSTO_ONEHOT: str = "rosto_eh_"
+
 #: Os conjuntos de entrada que o classificador de armacao pode ter sido
 #: treinado para receber (D-80). O conjunto usado fica gravado no artefato e e
 #: lido na carga: trocar de conjunto e retreinar, nao editar codigo.
@@ -67,19 +83,36 @@ PREFIXO_PROB_ROSTO: str = "p_rosto_"
 #: - ``features``: so as 29 features faciais;
 #: - ``probs_rosto``: so as 4 probabilidades de formato de rosto;
 #: - ``features+probs_rosto``: as duas coisas. E o default do treino e o
-#:   conjunto central da comparacao do pipeline original.
-CONJUNTOS_ENTRADA: tuple[str, ...] = ("features", "probs_rosto", "features+probs_rosto")
+#:   conjunto central da comparacao do pipeline original;
+#: - ``features+rosto_onehot``: as 29 features mais o formato de rosto previsto
+#:   em one-hot (``rosto_eh_*``), ou seja, **apenas o ``rosto_top1``**, sem a
+#:   distribuicao. E o conjunto do artefato de maior acuracia medida na base
+#:   limpa (0,443 contra 0,422 de ``features+probs_rosto``; top-3 0,903 contra
+#:   0,889). Trocar de conjunto continua sendo retreinar, nao editar codigo: o
+#:   que esta linha permite e **carregar** um artefato que ja foi treinado assim.
+CONJUNTOS_ENTRADA: tuple[str, ...] = (
+    "features",
+    "probs_rosto",
+    "features+probs_rosto",
+    "features+rosto_onehot",
+)
 
-#: Os 7 formatos de armacao do dataset, em ordem alfabetica -- que e a ordem em
-#: que o ``scikit-learn`` devolve ``classes_`` para rotulos de texto.
+#: Os formatos de armacao que o artefato versionado ranqueia, em ordem
+#: alfabetica -- que e a ordem em que o ``scikit-learn`` devolve ``classes_``
+#: para rotulos de texto.
 #:
 #: Sem acento e sem cedilha de proposito: sao os nomes das pastas do dataset e
-#: os valores gravados na coluna ``source_type``. O texto bonito e assunto da
-#: camada de apresentacao, nao do rotulo.
+#: os valores gravados na coluna de rotulo. O texto bonito e assunto da camada
+#: de apresentacao, nao do rotulo.
+#:
+#: Eram 7 ate o artefato treinado na base limpa por visagismo. ``coracao`` e
+#: ``gatinho`` sairam na limpeza e o estimador nao as preve mais, entao nao
+#: podem constar aqui: esta tupla e comparada com ``classes_`` na carga, e
+#: listar uma classe a mais faz o artefato correto ser recusado. O **catalogo**
+#: continua com os 7 formatos; quem consome precisa saber que dois deles nunca
+#: aparecem no ranking.
 CLASSES_ESPERADAS_ARMACAO: tuple[str, ...] = (
     "aviador",
-    "coracao",
-    "gatinho",
     "ovalado",
     "quadrado",
     "redondo",
@@ -207,18 +240,47 @@ class ModeloFormatoArmacao:
 
     @property
     def colunas_de_rosto(self) -> tuple[str, ...]:
-        """As colunas de entrada que vem da previsao de rosto."""
-        return tuple(nome for nome in self.features if nome.startswith(PREFIXO_PROB_ROSTO))
+        """As colunas de entrada que vem da previsao de rosto.
+
+        Cobre as duas codificacoes: ``p_rosto_*`` (a distribuicao inteira) e
+        ``rosto_eh_*`` (so o vencedor, em one-hot). Um artefato usa uma ou a
+        outra, nunca as duas -- :func:`carregar_armacao` recusa a mistura.
+        """
+        return tuple(
+            nome
+            for nome in self.features
+            if nome.startswith(PREFIXO_PROB_ROSTO) or nome.startswith(PREFIXO_ROSTO_ONEHOT)
+        )
 
     @property
     def colunas_de_face(self) -> tuple[str, ...]:
         """As colunas de entrada que vem das 29 features faciais."""
-        return tuple(nome for nome in self.features if not nome.startswith(PREFIXO_PROB_ROSTO))
+        de_rosto = set(self.colunas_de_rosto)
+        return tuple(nome for nome in self.features if nome not in de_rosto)
 
     @property
     def usa_probabilidades_de_rosto(self) -> bool:
-        """Se a previsao de rosto e obrigatoria para ranquear."""
+        """Se a previsao de rosto e obrigatoria para ranquear.
+
+        Vale para as duas codificacoes. O nome ficou de quando havia so uma; o
+        que a propriedade responde e "a etapa de rosto e obrigatoria?", e a
+        resposta nao muda por o artefato consumir o vencedor em vez da
+        distribuicao.
+        """
         return bool(self.colunas_de_rosto)
+
+    @property
+    def usa_onehot_de_rosto(self) -> bool:
+        """Se o artefato consome o formato de rosto em one-hot (so o ``top1``).
+
+        Quando ``True``, a distribuicao de probabilidades **nao** entra no
+        ranking: o que atravessa a fronteira entre as duas etapas e um unico
+        rotulo. Uma previsao de rosto de 0,26 contra 0,25 e uma de 0,99 contra
+        0,00 produzem a mesma entrada aqui, e quem exibe a recomendacao precisa
+        saber disso -- a incerteza da primeira etapa fica invisivel para a
+        segunda.
+        """
+        return any(nome.startswith(PREFIXO_ROSTO_ONEHOT) for nome in self.features)
 
     @property
     def metricas_do_escolhido(self) -> Mapping[str, float]:
@@ -271,14 +333,27 @@ class ModeloFormatoArmacao:
         faltando_face: list[str] = []
         faltando_rosto: list[str] = []
 
+        probabilidades = previsao_rosto.probabilidades if previsao_rosto else {}
+
         for nome in self.features:
             if nome.startswith(PREFIXO_PROB_ROSTO):
                 classe = nome[len(PREFIXO_PROB_ROSTO) :]
-                probabilidades = previsao_rosto.probabilidades if previsao_rosto else {}
                 if classe not in probabilidades:
                     faltando_rosto.append(nome)
                     continue
                 valores[nome] = float(probabilidades[classe])
+            elif nome.startswith(PREFIXO_ROSTO_ONEHOT):
+                classe = nome[len(PREFIXO_ROSTO_ONEHOT) :]
+                # A conferencia nao e firula: a coluna one-hot so pode ser
+                # montada se a classe que ela nomeia existir no modelo de rosto
+                # carregado agora. Sem ela, um par mal casado produziria uma
+                # linha de zeros -- entrada que o treino nunca viu, e um ranking
+                # sem aviso nenhum. Com ela, vira a mesma recusa que o caso das
+                # probabilidades ja dava.
+                if classe not in probabilidades:
+                    faltando_rosto.append(nome)
+                    continue
+                valores[nome] = 1.0 if previsao_rosto.formato == classe else 0.0
             else:
                 if nome not in features:
                     faltando_face.append(nome)
@@ -352,6 +427,42 @@ class ModeloFormatoArmacao:
         return PrevisaoArmacao(ranking=ranking, conjunto_entrada=self.conjunto_entrada)
 
 
+def _impoe_execucao_serial(estimador: Any) -> None:
+    """Zera o paralelismo do estimador recem-carregado, para a previsao ser
+    reproduzivel bit a bit.
+
+    `n_jobs` viaja GRAVADO dentro do pickle, e o artefato servido hoje foi
+    treinado com `n_jobs=-1`. Com ele, a `RandomForest` soma a contribuicao das
+    300 arvores em paralelo e a ordem da soma varia entre chamadas: a mesma
+    medicao devolve probabilidades diferentes nos ultimos bits --
+    0,8195888050671375 em uma chamada e 0,8195888050671373 na seguinte.
+
+    A diferenca e de ordem 1e-16 e nao muda o ranking em nenhum caso observado,
+    mas o pacote afirma que a recomendacao e deterministica, e o backend serve
+    este mesmo artefato: sem isto, duas consultas da mesma medicao podem
+    responder numeros diferentes. Custo de desligar: desprezivel, porque a
+    previsao e de UMA linha, e nao de um lote.
+
+    Nao retreina nem regrava nada -- muda so o atributo do objeto em memoria,
+    depois da carga. O artefato em disco continua sendo o que a monografia cita.
+
+    Cobre pipeline tambem: o estimador final pode estar atras de um
+    `Pipeline`, e e nele que `n_jobs` mora.
+
+    `vizo_rosto.modelo.carregar` nao chama esta funcao porque o artefato de
+    formato de rosto tem `n_jobs=None` gravado, isto e, ja e serial. Se algum
+    dia ele for retreinado com paralelismo, a mesma chamada passa a ser
+    necessaria la.
+    """
+    alvos = [estimador]
+    passos = getattr(estimador, "steps", None)
+    if passos:
+        alvos.append(passos[-1][1])
+    for alvo in alvos:
+        if hasattr(alvo, "n_jobs"):
+            alvo.n_jobs = 1
+
+
 def carregar_armacao(
     caminho: str | Path,
     classes_esperadas: Sequence[str] | None = CLASSES_ESPERADAS_ARMACAO,
@@ -411,6 +522,8 @@ def carregar_armacao(
             "e justamente a ordem das classes."
         )
 
+    _impoe_execucao_serial(estimador)
+
     conjunto = str(pacote["conjunto_entrada"])
     if conjunto not in CONJUNTOS_ENTRADA:
         raise ModeloIncompativelError(
@@ -419,13 +532,40 @@ def carregar_armacao(
         )
 
     features = tuple(str(nome) for nome in pacote["features"])
-    tem_rosto = any(nome.startswith(PREFIXO_PROB_ROSTO) for nome in features)
-    if (conjunto == "features" and tem_rosto) or (conjunto != "features" and not tem_rosto):
+    tem_probs = any(nome.startswith(PREFIXO_PROB_ROSTO) for nome in features)
+    tem_onehot = any(nome.startswith(PREFIXO_ROSTO_ONEHOT) for nome in features)
+
+    if tem_probs and tem_onehot:
+        raise ModeloIncompativelError(
+            f"O artefato '{caminho}' tem colunas '{PREFIXO_PROB_ROSTO}*' E colunas "
+            f"'{PREFIXO_ROSTO_ONEHOT}*' na mesma lista de features. As duas sao a mesma "
+            "informacao em codificacoes diferentes e nenhum dos conjuntos conhecidos as "
+            "usa juntas. O arquivo foi montado a mao ou corrompido; nao use."
+        )
+
+    # Cada conjunto declarado exige exatamente uma forma de entrada de rosto.
+    # A conferencia e por conjunto, e nao "tem ou nao tem coluna de rosto",
+    # porque e justamente o par (conjunto declarado, prefixo presente) que
+    # impede servir o one-hot com probabilidades moles ou o contrario.
+    exigido = {
+        "features": (False, False),
+        "probs_rosto": (True, False),
+        "features+probs_rosto": (True, False),
+        "features+rosto_onehot": (False, True),
+    }[conjunto]
+    if (tem_probs, tem_onehot) != exigido:
+        def _descreve(probs: bool, onehot: bool) -> str:
+            if probs:
+                return f"colunas '{PREFIXO_PROB_ROSTO}*'"
+            if onehot:
+                return f"colunas '{PREFIXO_ROSTO_ONEHOT}*'"
+            return "nenhuma coluna de rosto"
+
         raise ModeloIncompativelError(
             f"Inconsistencia dentro do artefato '{caminho}': ele declara o conjunto "
-            f"'{conjunto}', mas a lista de features {'tem' if tem_rosto else 'nao tem'} "
-            f"colunas '{PREFIXO_PROB_ROSTO}*'. O arquivo foi montado a mao ou corrompido; "
-            "nao use."
+            f"'{conjunto}', que exige {_descreve(*exigido)}, mas a lista de features tem "
+            f"{_descreve(tem_probs, tem_onehot)}. O arquivo foi montado a mao ou "
+            "corrompido; nao use."
         )
 
     n_esperado = getattr(estimador, "n_features_in_", None)

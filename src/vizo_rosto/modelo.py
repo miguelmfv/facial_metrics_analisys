@@ -36,14 +36,26 @@ __all__ = [
     "carregar",
 ]
 
-#: As 4 classes que o modelo versionado preve, em ordem.
+#: As 5 classes que o modelo versionado preve, em ordem.
 #:
 #: Verificado no artefato: ``modelo.classes_`` e exatamente esta sequencia.
 #: A verificacao e estrita de proposito. Ja aconteceu neste projeto carregar o
 #: modelo de **armacao** achando que era o de rosto, e a saida daquela execucao
 #: chegou a ser versionada (ver ``legado/execucoes-invalidas/``). Comparar as
 #: classes na carga transforma aquele erro silencioso em erro imediato.
-CLASSES_ESPERADAS: tuple[str, ...] = ("diamante", "oval", "quadrado", "redondo")
+#:
+#: Eram 4 (``diamante``, ``oval``, ``quadrado``, ``redondo``) ate o artefato da
+#: rotulagem manual. Duas mudancas de vocabulario, nao uma: ``diamante`` passou
+#: a se chamar ``losango`` e ``coracao`` e classe nova. Esta tupla nao e uma
+#: preferencia -- ela tem de ser exatamente ``classes_`` do artefato apontado
+#: pela setting, senao a carga recusa.
+CLASSES_ESPERADAS: tuple[str, ...] = (
+    "coracao",
+    "losango",
+    "oval",
+    "quadrado",
+    "redondo",
+)
 
 
 class ModeloIncompativelError(ValueError):
