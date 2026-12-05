@@ -3,8 +3,7 @@
 Reexecução da avaliação do classificador de formato de rosto **sem imagem
 idêntica em treino e teste**, pedida pelo orientador (ponto 4 da revisão).
 
-Análise completa em `contexto/desenvolvimento/30-reavaliacao-sem-imagens-duplicadas.md`.
-Script: `facial_metrics_analisys/medir_rosto_sem_imagens_duplicadas.py`.
+Script, na raiz deste repositório: `medir_rosto_sem_imagens_duplicadas.py`.
 Nenhum artefato de `modelos/` foi gravado; nada em `legado/` nem o script
 antigo foi alterado; nenhum commit.
 

@@ -127,7 +127,7 @@ preenchidas**: com uma só, ele recusa com mensagem nominal.
 A migration `0008_semear_formatos_de_armacao` semeia os 7 formatos. O artefato
 da base limpa nunca responde `coracao` nem `gatinho` — essas duas classes
 saíram na limpeza. Nada quebra: o ranking fica com 5 entradas e o contrato leva
-as 3 primeiras (D-84). Mas vale a decisão de produto: **o catálogo passa a ter
+as 3 primeiras. Mas vale a decisão de produto: **o catálogo passa a ter
 dois formatos que o recomendador não consegue recomendar nunca**.
 
 ### 3.4 O aviso que vai para a tela muda — e precisa de uma decisão
@@ -160,11 +160,11 @@ Três coisas aí, em ordem de gravidade:
 
 ### 3.5 O app ainda rotula 4 formatos de rosto
 
-`VIzo/frontend-mobile/lib/shared/constants/formato_rotulos.dart` mapeia
-diamante, oval, quadrado e redondo. Com o modelo de 5 classes, `losango` e
-`coracao` chegam à tela crus, em minúscula e sem acento — e `losango` é o mesmo
-formato que o app chama de "Diamante". Detalhado em
-`contexto/07-texto-da-recomendacao-no-app.md` §5.2.
+No repositório do VIzo,
+`frontend-mobile/lib/shared/constants/formato_rotulos.dart` mapeia diamante,
+oval, quadrado e redondo. Com o modelo de 5 classes, `losango` e `coracao`
+chegam à tela crus, em minúscula e sem acento — e `losango` é o mesmo formato
+que o app chama de "Diamante".
 
 ## 4. Se você preferir o artefato one-hot
 

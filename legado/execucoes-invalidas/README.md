@@ -57,12 +57,12 @@ motivação é documentada, e esta é a documentação.
 
 ### Procedência
 
-- Detectado em 18/11/2026 pelo Sextante, durante a reorganização do repositório
+- Detectado em 18/11/2026, durante a reorganização do repositório
   (branch `refactor/estrutura-e-recomendacao`), ao investigar por que havia dois arquivos
   com o mesmo nome e tamanhos diferentes.
-- Verificado de forma independente pelo Maestro, pelos mesmos três critérios acima.
-- Movido para cá por decisão do autor (**D-53**), registrada em
-  `contexto/desenvolvimento/tarefa-analise-rodada-3-tarefa-1.md`.
+- Os três critérios acima foram conferidos duas vezes, de forma independente,
+  antes de o arquivo sair de `resultados/`.
+- Movido para cá em vez de apagado, para o erro ficar documentável.
 - O arquivo não foi alterado: é byte a byte o que estava em `resultados/`.
 
 ---
@@ -71,6 +71,6 @@ motivação é documentada, e esta é a documentação.
 
 | Arquivo | Onde está | Situação |
 |---|---|---|
-| `review_com_prob_rosto--excluindo-coracao-gatinho.csv` | `resultados/` | **Legítimo** (4 classes de rosto), mas de uma execução com `--excluir coracao gatinho`: 2.550 linhas, não as 2.784 da execução autoritativa. Renomeado por **D-54** para o nome dizer de qual experimento veio |
-| `resultados_previsao--nao-reproduzivel-com-artefato-atual.csv` | `resultados/` | Não se reproduz com o `.joblib` e o `features_faciais.py` atuais: 21 das 78 classes previstas divergem. Mantido por **D-55** porque sua acurácia (0,500) pode estar citada em texto |
+| `review_com_prob_rosto--excluindo-coracao-gatinho.csv` | `resultados/` | **Legítimo** (4 classes de rosto), mas de uma execução com `--excluir coracao gatinho`: 2.550 linhas, não as 2.784 da execução autoritativa. Renomeado para o nome dizer de qual experimento veio |
+| `resultados_previsao--nao-reproduzivel-com-artefato-atual.csv` | `resultados/` | Não se reproduz com o `.joblib` e o `features_faciais.py` atuais: 21 das 78 classes previstas divergem. Mantido porque sua acurácia (0,500) pode estar citada em texto |
 | `resultados_previsao--linha-base-2026-11-18.csv` | `resultados/` | **A versão reproduzível**, gerada em 18/11/2026 pelo artefato e pelo código que estão neste repositório. Acurácia 0,513, top-2 0,756, sha256 `005f100f5cdef39e…` |

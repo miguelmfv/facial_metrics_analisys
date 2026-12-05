@@ -1,16 +1,15 @@
 # O contrato com o backend
 
-**Rodada 3, tarefa 2** · branch `feature/contrato-backend` · 21/11/2026
-Autor deste documento: Sextante. Decisões de referência: D-57, D-61 a D-66.
+Branch `feature/contrato-backend` · 21/11/2026
 
 Este documento descreve o que o pacote `vizo_rosto` entrega ao backend Django,
 como o backend passa a importá-lo, e o custo medido disso. Todo número aqui foi
 obtido por execução, e o comando que o produziu está citado ao lado.
 
-> ## Atualização de 22/11/2026 — contrato **versão 2** (D-79 a D-84)
+> ## Atualização de 22/11/2026 — contrato **versão 2**
 >
 > A segunda etapa da recomendação deixou de ser a tabela de visagismo e passou
-> a ser um **classificador treinado** (D-79). O que isso muda aqui:
+> a ser um **classificador treinado**. O que isso muda aqui:
 >
 > - **as cinco chaves e os tipos são os mesmos.** O backend não precisa de
 >   migração, campo novo nem serializer novo;
@@ -21,12 +20,12 @@ obtido por execução, e o comando que o produziu está citado ao lado.
 > - `recomendar()` agora precisa de **dois** artefatos, e o backend carrega só
 >   um. Falta uma setting com o caminho de `modelo_formato_armacao.joblib`, ao
 >   lado de `VIZO_ROSTO_MODELO_PATH`, e passar o modelo na chamada;
-> - `ranking_armacoes` tem **exatamente 3 itens** (D-84), e `coracao` pode
+> - `ranking_armacoes` tem **exatamente 3 itens**, e `coracao` pode
 >   aparecer — ele é uma das 7 classes do classificador;
 > - `principio` e `aviso` mudaram de conteúdo e passaram a ser **acentuados**.
 >   O `aviso` é montado a partir das métricas do artefato em uso.
 >
-> O restante deste documento é da rodada 3 e descreve o contrato versão 1.
+> O restante deste documento descreve o contrato versão 1.
 > Onde ele fala em regra de visagismo, leia "classificador de armação".
 
 ---
@@ -41,7 +40,7 @@ públicos diferentes e coexistem de propósito (§3).
 from vizo_rosto import carregar, carregar_armacao, recomendar
 
 rosto = carregar(caminho_do_joblib)                    # uma vez, no startup (§5)
-armacao = carregar_armacao(caminho_do_joblib_armacao)  # idem, desde D-79
+armacao = carregar_armacao(caminho_do_joblib_armacao)  # idem
 contrato = recomendar(medicao, rosto, armacao).para_contrato_backend()
 ```
 
@@ -63,10 +62,10 @@ Retorno, com exatamente estas cinco chaves e nenhuma outra:
 
 | chave | tipo | garantias |
 |---|---|---|
-| `formato_rosto` | `str` | um de `diamante`, `oval`, `quadrado`, `redondo`. Valor único, não ranking (D-61) |
-| `ranking_armacoes` | `list[dict]` | exatamente 3 itens (D-84); `posicao` começa em 1, sem buraco e sem repetição; `formato` é um dos 7 do dataset, `coracao` incluído |
+| `formato_rosto` | `str` | um de `diamante`, `oval`, `quadrado`, `redondo`. Valor único, não ranking |
+| `ranking_armacoes` | `list[dict]` | exatamente 3 itens; `posicao` começa em 1, sem buraco e sem repetição; `formato` é um dos 7 do dataset, `coracao` incluído |
 | `principio` | `str` | idêntico a `recomendacao.PRINCIPIO` |
-| `aviso` | `str` | idêntico a `recomendacao.montar_aviso(modelo_armacao)`, íntegro (D-63), acentuado |
+| `aviso` | `str` | idêntico a `recomendacao.montar_aviso(modelo_armacao)`, íntegro, acentuado |
 | `versao_contrato` | `int` | `recomendacao.VERSAO_CONTRATO`, hoje `2` |
 
 Tudo em tipos nativos (`str`, `int`, `list`, `dict`). Grava em `JSONField` sem
@@ -74,8 +73,8 @@ conversão e sobrevive a `json.dumps` → `json.loads` idêntico.
 
 ### Proibido neste dicionário
 
-`probabilidades`, `confianca`, `margem_1o_2o`, `features` — e, por D-66, **a
-informação**, não apenas esses quatro nomes. Renomear não resolve. O método
+`probabilidades`, `confianca`, `margem_1o_2o`, `features` — e, antes dos
+nomes, **a informação** que eles carregam, não apenas esses quatro rótulos. Renomear não resolve. O método
 confere a própria saída antes de devolvê-la e levanta `ContratoVioladoError`
 (subclasse de `AssertionError`, porque é defeito de programação e não erro do
 dado de entrada) se a violação acontecer. Nenhuma medição de usuário pode
@@ -126,10 +125,10 @@ disso. Isso **não** é duplicação por conveniência de payload:
 
 - a monografia precisa dos números, e o teste
   `test_para_dicionario_continua_levando_tudo_o_que_levava` quebra se alguém
-  "corrigir" `para_dicionario` para obedecer a D-66;
-- o backend não pode recebê-los, por decisão do autor.
+  "corrigir" `para_dicionario` para obedecer ao contrato;
+- o backend não pode recebê-los: a porcentagem não deve chegar à tela.
 
-O preço de D-66 está registrado no docstring do método porque quem lê o código
+O preço dessa escolha está registrado no docstring do método porque quem lê o código
 precisa saber dele: **a acurácia do modelo de rosto é 0,47 em 4 classes** — o
 `top1` erra mais da metade das vezes — e, sem a confiança, o backend não tem como
 distinguir uma previsão folgada de um quase-empate entre duas classes. A
@@ -138,7 +137,7 @@ contrato por decisão, não por ausência.
 
 ---
 
-## 4. Instalação no backend (D-57)
+## 4. Instalação no backend
 
 Chamada de função no próprio processo do backend. Não há segundo serviço, não há
 HTTP, não há token.
@@ -158,7 +157,7 @@ joblib==1.6.0
 `.joblib`, legível no campo `_sklearn_version` dos bytes do pickle.
 Desserializar em outra versão dá, na melhor das hipóteses, um
 `InconsistentVersionWarning`, e na pior um modelo silenciosamente diferente. O
-modelo não é retreinado (D-48), então a versão do leitor tem de acompanhar a do
+modelo não é retreinado, então a versão do leitor tem de acompanhar a do
 escritor.
 
 **`matplotlib` não entra.** Ele está no `requirements.txt` deste repositório
@@ -215,15 +214,15 @@ Três observações sobre esse número:
 ### 4.3 Como o pacote chega lá dentro
 
 `vizo_rosto` **não é instalável por pip**: o `pyproject.toml` deste repositório
-não tem `[project]` nem `[build-system]`, de propósito (D-51 — nenhuma
-dependência de build foi autorizada). Um `pip install .` aqui falha, e deve
+não tem `[project]` nem `[build-system]`, de propósito: nenhuma dependência
+de build foi acrescentada ao projeto. Um `pip install .` aqui falha, e deve
 falhar. As opções, então, são duas:
 
 1. **Copiar `src/vizo_rosto/` para dentro da imagem** e pôr o diretório que o
    contém no `PYTHONPATH`. É o que o repositório já documenta como caminho de
-   uso fora dos testes, e não exige autorização nova.
-2. Autorizar `[build-system]` no `pyproject.toml` e instalar por pip. **Depende
-   de decisão do autor**, porque mexe em D-51. Não fiz.
+   uso fora dos testes, e não exige mexer no `pyproject.toml`.
+2. Acrescentar `[build-system]` ao `pyproject.toml` e instalar por pip. Isso
+   significa adotar uma dependência de build, e não foi feito.
 
 Em qualquer uma das duas, a versão do pacote e a do `.joblib` precisam andar
 juntas, e não há hoje nada no pacote que carregue um número de versão
@@ -280,8 +279,8 @@ repositorio. Confira o diretorio de trabalho.
 
 Dois avisos para quem integrar:
 
-- **`FileNotFoundError` não está na tabela de erros do §4 do briefing.** A tabela
-  cobre `EntradaInvalidaError`, `FeatureNaoFinitaError`, `ModeloIncompativelError`,
+- **`FileNotFoundError` não é erro de dado de entrada.** As exceções que o
+  pacote documenta para quem integra são `EntradaInvalidaError`, `FeatureNaoFinitaError`, `ModeloIncompativelError`,
   `FeaturesIncompativeisError` e `FormatoRostoSemRegraError`. O arquivo ausente é
   uma quinta situação, e é a **mais provável de todas** na primeira implantação.
   Classificação correta: **defeito de implantação**, o mesmo balde de
@@ -289,8 +288,9 @@ Dois avisos para quem integrar:
 - Se o modelo for carregado no startup (§5.2), o arquivo ausente **derruba o
   worker na subida**, e não na primeira requisição. Isso é melhor: falha barulhenta
   e imediata em vez de uma medição aceita que não gera recomendação. Mas é uma
-  escolha consciente, e interage com D-64: D-64 protege a medição contra falha
-  **do recomendador**, não contra backend que não sobe.
+  escolha consciente, e interage com a regra de gravar a medição mesmo quando o
+  recomendador falha: essa proteção cobre falha **do recomendador**, não backend
+  que não sobe.
 
 O outro erro de implantação possível é apontar para o modelo errado:
 `carregar()` compara `estimador.classes_` com as 4 classes esperadas e levanta
@@ -325,7 +325,8 @@ nenhum arquivo versionado:
 | `medicao-teste-3.json` | quadrado | redondo, ovalado, aviador, gatinho |
 | `medicao-teste-4.json` | oval | quadrado, retangular, gatinho, aviador, ovalado, redondo |
 
-Confere com o que o Maestro havia obtido pelo pipeline completo. Nas quatro, as
+Confere com o que o pipeline completo havia produzido para as mesmas medições.
+Nas quatro, as
 cinco chaves saíram exatas, o aviso chegou íntegro (460 caracteres) e o
 round-trip por JSON foi idêntico.
 
@@ -337,7 +338,7 @@ round-trip por JSON foi idêntico.
 - **Não prova que o modelo acerta.** A acurácia continua 0,47 ± 0,08 em CV
   10-fold. O contrato transporta uma previsão que erra mais da metade das vezes,
   e isso não mudou nesta tarefa.
-- **Não prova que a recomendação é correta no mérito.** Desde D-79 o ranking vem
+- **Não prova que a recomendação é correta no mérito.** O ranking vem
   de um classificador cujas métricas medidas são de nível de acaso (0,23 de
   acurácia contra 0,24 da classe majoritária; 0,60 de top-3 contra 0,68 de uma
   lista fixa por frequência), e o resultado central do TCC é que **não existe**
@@ -347,38 +348,37 @@ round-trip por JSON foi idêntico.
   caminho até o usuário.
 - **Não prova o número de tamanho de imagem por `docker build`.** Os 318,55 MiB
   vêm da medição direta dos wheels manylinux `cp313` descompactados e
-  bytecompilados, não de uma imagem construída — o Docker está desligado e
-  construir não estava autorizado. O 1,98 GB da imagem atual é leitura de
+  bytecompilados, não de uma imagem construída: o Docker estava desligado e
+  nenhuma imagem foi construída. O 1,98 GB da imagem atual é leitura de
   `docker images`.
 
 ---
 
-## 7. Pontos em aberto, para decisão do autor
+## 7. Pontos em aberto
 
 Nenhum destes foi implementado. Estão aqui porque são achados, não tarefas.
 
-1. **`versao_contrato` versiona a forma, e o que muda é o conteúdo.** ~~O autor
-   vai revisar a tabela de visagismo (D-44)~~ — em 22/11/2026 a tabela saiu do
-   caminho (D-79) e a versão subiu para 2 justamente para marcar essa troca de
-   procedência. O ponto em aberto **permanece** na forma seguinte: retreinar o
+1. **`versao_contrato` versiona a forma, e o que muda é o conteúdo.** Em
+   22/11/2026 a tabela de visagismo saiu do caminho e a versão subiu para 2
+   justamente para marcar essa troca de procedência. O ponto em aberto **permanece** na forma seguinte: retreinar o
    classificador de armação muda o ranking gravado no banco e `versao_contrato`
    continua `2`, porque a forma não mudou. Recomendações geradas por artefatos
    diferentes ficam indistinguíveis. O que resolveria é um campo com a
    procedência do artefato (o `.joblib` já carrega data, seed e CSV dentro de
-   si) — é decisão do autor, e mexe no contrato.
+   si) — mexe no contrato, e segue em aberto.
 2. **O contrato não leva a justificativa nem a fonte.** O §4 traz só `posicao` e
    `formato`. A `justificativa` (o critério visagista daquela posição) e as
    `fontes` ficam de fora, então o app pode exibir "armação redonda" sem dizer
-   por quê e sem citar de onde. Nenhuma das duas é número, então D-66 não as
-   proíbe — é escolha de escopo. Tensiona com D-44, que exige fonte em cada
-   regra. Seria contrato versão 2, aditivo.
+   por quê e sem citar de onde. Nenhuma das duas é número, então o contrato não
+   as proíbe — é escolha de escopo, e tensiona com a exigência de citar a fonte
+   de cada regra. Seria uma mudança aditiva no contrato.
 3. **O `requirements.txt` do backend está em UTF-16LE**, com BOM `ff fe` (812
    bytes para 18 linhas). Acrescentar as quatro linhas em UTF-8 corrompe o
    arquivo e o `pip install` do `Dockerfile` falha. Quem editar precisa preservar
-   a codificação ou converter o arquivo inteiro de uma vez. **É território do
-   Alicerce** — não toquei, só li. Vale avisar antes de ele editar.
+   a codificação ou converter o arquivo inteiro de uma vez. O arquivo não foi
+   alterado aqui, apenas lido.
 4. **`vizo_rosto` não tem `__version__`.** Sem isso, não há como registrar no
    banco qual versão do pacote gerou uma recomendação, nem casar pacote com
    `.joblib`. Relacionado ao ponto 1.
-5. **Instalar por pip exigiria mexer em D-51.** Ver §4.3. Hoje o caminho é copiar
+5. **Instalar por pip exigiria adotar uma dependência de build.** Ver §4.3. Hoje o caminho é copiar
    o diretório e ajustar `PYTHONPATH`.

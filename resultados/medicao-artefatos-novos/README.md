@@ -4,9 +4,6 @@ Execução de **medição**, pedida pelo autor antes de trocar os artefatos
 servidos em produção. Nada foi retreinado, nada foi commitado, nenhum `.joblib`
 de produção foi tocado — `sha256-antes.txt` e `sha256-depois.txt` provam.
 
-A análise completa, com as tabelas e o veredito, está em
-`contexto/desenvolvimento/25-medicoes-artefatos-novos.md`.
-
 ## O resumo
 
 **Pergunta do autor:** tirar o formato de rosto previsto da entrada do
