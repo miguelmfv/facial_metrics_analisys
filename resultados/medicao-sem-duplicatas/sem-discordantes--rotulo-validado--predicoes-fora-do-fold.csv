@@ -1,0 +1,288 @@
+relative_path,file_name,verdadeiro,previsto,acertou
+face shape detector/diamante/07e04c59f5bbb0b73f3b391548013512.jpeg,07e04c59f5bbb0b73f3b391548013512.jpeg,losango,losango,True
+face shape detector/diamante/0a93c7ac6ff1cce4304f7b1546832998.jpg,0a93c7ac6ff1cce4304f7b1546832998.jpg,coracao,coracao,True
+face shape detector/diamante/13038240f66559b104ca321536116635.jpg,13038240f66559b104ca321536116635.jpg,coracao,losango,False
+face shape detector/diamante/19579cd57196569ad95e251654728752.jpg,19579cd57196569ad95e251654728752.jpg,oval,redondo,False
+face shape detector/diamante/19ba187179cfdf36fcc3391544708348.jpg,19ba187179cfdf36fcc3391544708348.jpg,quadrado,quadrado,True
+face shape detector/diamante/2db2c0e370c595658471271674431763.jpeg,2db2c0e370c595658471271674431763.jpeg,coracao,coracao,True
+face shape detector/diamante/3acee8ad2143bd7b009c5b1655837727.jpg,3acee8ad2143bd7b009c5b1655837727.jpg,oval,oval,True
+face shape detector/diamante/3f9052b0bf5b0c1b3577181601677009.jpg,3f9052b0bf5b0c1b3577181601677009.jpg,quadrado,oval,False
+face shape detector/diamante/43f27de5ffc7722f0d05a11669065525.jpeg,43f27de5ffc7722f0d05a11669065525.jpeg,oval,losango,False
+face shape detector/diamante/4c83635021768fdcfa62c71667070703.jpeg,4c83635021768fdcfa62c71667070703.jpeg,losango,oval,False
+face shape detector/diamante/54d7f4afc2cefbd792444f1620415331.jpg,54d7f4afc2cefbd792444f1620415331.jpg,oval,losango,False
+face shape detector/diamante/5524de6cf56a08da1c965b1656217320.jpeg,5524de6cf56a08da1c965b1656217320.jpeg,losango,losango,True
+face shape detector/diamante/602e9247fdf387ed0bf8201604231459.jpeg,602e9247fdf387ed0bf8201604231459.jpeg,quadrado,quadrado,True
+face shape detector/diamante/6d58dcc96b5d78000c945a1612517396.jpg,6d58dcc96b5d78000c945a1612517396.jpg,quadrado,quadrado,True
+face shape detector/diamante/720f698946c7f6ab08f6871578085643.jpg,720f698946c7f6ab08f6871578085643.jpg,quadrado,quadrado,True
+face shape detector/diamante/720f698946c7f6ab08f6871582641942.jpg,720f698946c7f6ab08f6871582641942.jpg,losango,coracao,False
+face shape detector/diamante/720f698946c7f6ab08f6871665163256.jpg,720f698946c7f6ab08f6871665163256.jpg,oval,redondo,False
+face shape detector/diamante/842517b35348a8b978f93f1610472766.jpeg,842517b35348a8b978f93f1610472766.jpeg,quadrado,quadrado,True
+face shape detector/diamante/84aa906b61b1f3d13916f01580871269.jpg,84aa906b61b1f3d13916f01580871269.jpg,oval,quadrado,False
+face shape detector/diamante/8b4b809222b88f104a797a1627601453.jpg,8b4b809222b88f104a797a1627601453.jpg,oval,losango,False
+face shape detector/diamante/8c93bf4326f7f2ea4b14891649433902.jpg,8c93bf4326f7f2ea4b14891649433902.jpg,losango,losango,True
+face shape detector/diamante/90f2f3d95da346284798811534610989.jpg,90f2f3d95da346284798811534610989.jpg,losango,coracao,False
+face shape detector/diamante/9986390919043f0e571fcf1669065646.jpeg,9986390919043f0e571fcf1669065646.jpeg,losango,losango,True
+face shape detector/diamante/9cb2691464f79734725c0f1655485997.jpg,9cb2691464f79734725c0f1655485997.jpg,oval,redondo,False
+face shape detector/diamante/a1c66fba478b7e3a7e46721673652824.png,a1c66fba478b7e3a7e46721673652824.png,coracao,coracao,True
+face shape detector/diamante/a2bd5106d4fddcee319c661556289382.jpg,a2bd5106d4fddcee319c661556289382.jpg,losango,losango,True
+face shape detector/diamante/a64058a72d9470ac10a0931539001438.jpg,a64058a72d9470ac10a0931539001438.jpg,oval,oval,True
+face shape detector/diamante/ae395a2e062af4b0960c6f1577507639.jpeg,ae395a2e062af4b0960c6f1577507639.jpeg,coracao,losango,False
+face shape detector/diamante/b14e16d1d73631afee3b231575565024.jpeg,b14e16d1d73631afee3b231575565024.jpeg,losango,coracao,False
+face shape detector/diamante/ba29db458b1851ae7994bb1532821998.jpg,ba29db458b1851ae7994bb1532821998.jpg,oval,oval,True
+face shape detector/diamante/c53aa7dc85a87c136722f71649943689.png,c53aa7dc85a87c136722f71649943689.png,coracao,coracao,True
+face shape detector/diamante/c7070d728b2789ea7c49df1550724597.jpg,c7070d728b2789ea7c49df1550724597.jpg,losango,coracao,False
+face shape detector/diamante/cb250c8bfc43a5efb78b061663098412.jpeg,cb250c8bfc43a5efb78b061663098412.jpeg,coracao,coracao,True
+face shape detector/diamante/d96ddf2108cc6df8217b6c1648614594.jpeg,d96ddf2108cc6df8217b6c1648614594.jpeg,coracao,coracao,True
+face shape detector/diamante/daa0ea557d3d5e14b0ba681589813902.jpeg,daa0ea557d3d5e14b0ba681589813902.jpeg,losango,redondo,False
+face shape detector/diamante/db526f11597daa3c9779c81607968801.jpg,db526f11597daa3c9779c81607968801.jpg,quadrado,losango,False
+face shape detector/diamante/diamante1.jpg,diamante1.jpg,oval,quadrado,False
+face shape detector/diamante/diamante10.jpg,diamante10.jpg,losango,coracao,False
+face shape detector/diamante/diamante3.jpg,diamante3.jpg,quadrado,quadrado,True
+face shape detector/diamante/download (1).jpg,download (1).jpg,coracao,coracao,True
+face shape detector/diamante/download (4).jpg,download (4).jpg,quadrado,redondo,False
+face shape detector/diamante/download (5).jpg,download (5).jpg,quadrado,quadrado,True
+face shape detector/diamante/download (6).jpg,download (6).jpg,quadrado,quadrado,True
+face shape detector/diamante/download (7).jpg,download (7).jpg,quadrado,quadrado,True
+face shape detector/diamante/download.jpg,download.jpg,coracao,coracao,True
+face shape detector/diamante/e277ee39b3e584e8d784521548643313.jpg,e277ee39b3e584e8d784521548643313.jpg,quadrado,quadrado,True
+face shape detector/diamante/ed5f17645167e7e350ae191664159415.jpg,ed5f17645167e7e350ae191664159415.jpg,oval,quadrado,False
+face shape detector/diamante/ee93af824ab8008365d3331567261687.jpg,ee93af824ab8008365d3331567261687.jpg,losango,coracao,False
+face shape detector/diamante/f452df9585a9b86d0f70071546228943.jpeg,f452df9585a9b86d0f70071546228943.jpeg,coracao,coracao,True
+face shape detector/diamante/fef4b5053fbaec56615cfc1648001602.jpg,fef4b5053fbaec56615cfc1648001602.jpg,losango,losango,True
+face shape detector/diamante/heart (118).jpg,heart (118).jpg,coracao,coracao,True
+face shape detector/diamante/heart (219).jpg,heart (219).jpg,losango,coracao,False
+face shape detector/diamante/heart (274).jpg,heart (274).jpg,losango,coracao,False
+face shape detector/diamante/heart (280).jpg,heart (280).jpg,coracao,coracao,True
+face shape detector/diamante/heart (293).jpg,heart (293).jpg,oval,redondo,False
+face shape detector/diamante/heart (304).jpg,heart (304).jpg,losango,losango,True
+face shape detector/diamante/heart (410).jpg,heart (410).jpg,coracao,coracao,True
+face shape detector/diamante/heart (439).jpg,heart (439).jpg,losango,coracao,False
+face shape detector/diamante/heart (460).jpg,heart (460).jpg,losango,coracao,False
+face shape detector/diamante/heart (614).jpg,heart (614).jpg,redondo,coracao,False
+face shape detector/diamante/heart (746).jpg,heart (746).jpg,coracao,redondo,False
+face shape detector/diamante/heart (8).jpg,heart (8).jpg,losango,coracao,False
+face shape detector/diamante/heart (812).jpg,heart (812).jpg,losango,coracao,False
+face shape detector/diamante/heart (816).jpg,heart (816).jpg,coracao,redondo,False
+face shape detector/diamante/heart (96).jpg,heart (96).jpg,coracao,losango,False
+face shape detector/diamante/heart (99).jpg,heart (99).jpg,coracao,coracao,True
+face shape detector/diamante/mt6834_m0.jpg,mt6834_m0.jpg,quadrado,oval,False
+face shape detector/diamante/pl5157_w0.jpg,pl5157_w0.jpg,losango,losango,True
+face shape detector/diamante/pl5316_w0.jpg,pl5316_w0.jpg,losango,losango,True
+face shape detector/diamante/pl5847_w0.jpg,pl5847_w0.jpg,losango,oval,False
+face shape detector/diamante/pl6583_w0.jpg,pl6583_w0.jpg,oval,oval,True
+face shape detector/diamante/pl6683_m0.jpg,pl6683_m0.jpg,quadrado,quadrado,True
+face shape detector/diamante/pl7170_m0.jpg,pl7170_m0.jpg,quadrado,quadrado,True
+face shape detector/diamante/pl7485_m0.jpg,pl7485_m0.jpg,losango,oval,False
+face shape detector/diamante/pl7785_w0.jpg,pl7785_w0.jpg,coracao,losango,False
+face shape detector/diamante/rm0787_m0.jpg,rm0787_m0.jpg,quadrado,oval,False
+face shape detector/oval/025ef25a6413cc7509666c5eb40a18ae.jpg,025ef25a6413cc7509666c5eb40a18ae.jpg,oval,oval,True
+face shape detector/oval/06d7757239121649ec2fbc1609684757.jpeg,06d7757239121649ec2fbc1609684757.jpeg,coracao,coracao,True
+face shape detector/oval/0b5b4398f74bfcbb365cb71658270800.jpeg,0b5b4398f74bfcbb365cb71658270800.jpeg,oval,coracao,False
+face shape detector/oval/188e7843671f06f1905e0f1648464583.jpg,188e7843671f06f1905e0f1648464583.jpg,quadrado,quadrado,True
+face shape detector/oval/2f5c541f04adf2aad904af1655169245.jpeg,2f5c541f04adf2aad904af1655169245.jpeg,oval,quadrado,False
+face shape detector/oval/3681332ef4c0ff3e1c98bc82b4c8fc83.jpg,3681332ef4c0ff3e1c98bc82b4c8fc83.jpg,oval,quadrado,False
+face shape detector/oval/3a0650e7d707ecc052c0131614395050.jpg,3a0650e7d707ecc052c0131614395050.jpg,coracao,coracao,True
+face shape detector/oval/48f3d9eb759a68da918d181661762026.jpeg,48f3d9eb759a68da918d181661762026.jpeg,oval,oval,True
+face shape detector/oval/49921824b3c8eeb53781a71518642339.jpeg,49921824b3c8eeb53781a71518642339.jpeg,oval,oval,True
+face shape detector/oval/6b83572e13d41dbb26e2791665961522.jpeg,6b83572e13d41dbb26e2791665961522.jpeg,oval,coracao,False
+face shape detector/oval/6bea1f373c192ea3411e7c1662853979.jpeg,6bea1f373c192ea3411e7c1662853979.jpeg,redondo,redondo,True
+face shape detector/oval/6d47fb6c8d33383384e9f31667479956.jpeg,6d47fb6c8d33383384e9f31667479956.jpeg,oval,coracao,False
+face shape detector/oval/720f698946c7f6ab08f6871601563749.jpg,720f698946c7f6ab08f6871601563749.jpg,oval,oval,True
+face shape detector/oval/720f698946c7f6ab08f6871603659897.jpg,720f698946c7f6ab08f6871603659897.jpg,quadrado,quadrado,True
+face shape detector/oval/720f698946c7f6ab08f6871605997886.jpg,720f698946c7f6ab08f6871605997886.jpg,oval,oval,True
+face shape detector/oval/720f698946c7f6ab08f6871609173006.jpg,720f698946c7f6ab08f6871609173006.jpg,quadrado,quadrado,True
+face shape detector/oval/720f698946c7f6ab08f6871653570679.jpg,720f698946c7f6ab08f6871653570679.jpg,oval,oval,True
+face shape detector/oval/76dc7c06c60787faddfa841675866299.jpg,76dc7c06c60787faddfa841675866299.jpg,losango,oval,False
+face shape detector/oval/7ace645200e5cb99d46c2b1647815889.jpg,7ace645200e5cb99d46c2b1647815889.jpg,oval,coracao,False
+face shape detector/oval/7b02788f36c3486c5c5d671671219051.jpeg,7b02788f36c3486c5c5d671671219051.jpeg,oval,quadrado,False
+face shape detector/oval/7cd17a24e6a50f9111ddd71658877532.jpeg,7cd17a24e6a50f9111ddd71658877532.jpeg,oval,oval,True
+face shape detector/oval/7d51311b9495820f1dd76c1657760140.jpeg,7d51311b9495820f1dd76c1657760140.jpeg,coracao,coracao,True
+face shape detector/oval/959ad97e3d10a24b06ca6c1653937121.jpg,959ad97e3d10a24b06ca6c1653937121.jpg,redondo,coracao,False
+face shape detector/oval/a0021b6795ed10eec6cc9d1658675928.jpg,a0021b6795ed10eec6cc9d1658675928.jpg,oval,oval,True
+face shape detector/oval/a29235c552af73e34e01421660832664.jpeg,a29235c552af73e34e01421660832664.jpeg,losango,losango,True
+face shape detector/oval/a986be8656b6af6b4979ac1668876514.jpg,a986be8656b6af6b4979ac1668876514.jpg,oval,oval,True
+face shape detector/oval/af00dfca43b6b5344e8eca1619705627.jpg,af00dfca43b6b5344e8eca1619705627.jpg,oval,quadrado,False
+face shape detector/oval/bb84550953078d84adefed1674676935.jpg,bb84550953078d84adefed1674676935.jpg,oval,coracao,False
+face shape detector/oval/bc321b127b7a28f481c1081596322088.jpeg,bc321b127b7a28f481c1081596322088.jpeg,coracao,coracao,True
+face shape detector/oval/c274dab9dee3f90d700d9a1647360790.jpeg,c274dab9dee3f90d700d9a1647360790.jpeg,redondo,redondo,True
+face shape detector/oval/cdd6874c129d05f656d54e1627436621.jpg,cdd6874c129d05f656d54e1627436621.jpg,oval,oval,True
+face shape detector/oval/ce6f1c31d8697d08816fd71561586993.jpg,ce6f1c31d8697d08816fd71561586993.jpg,oval,oval,True
+face shape detector/oval/d21983a29ed03503c750111580828344.jpeg,d21983a29ed03503c750111580828344.jpeg,losango,coracao,False
+face shape detector/oval/download (1).jpg,download (1).jpg,oval,coracao,False
+face shape detector/oval/download (10).jpg,download (10).jpg,oval,coracao,False
+face shape detector/oval/download (12).jpg,download (12).jpg,oval,oval,True
+face shape detector/oval/download (2).jpg,download (2).jpg,quadrado,oval,False
+face shape detector/oval/download (8).jpg,download (8).jpg,oval,quadrado,False
+face shape detector/oval/e63f1b65553d59d9f998851592897363.jpg,e63f1b65553d59d9f998851592897363.jpg,oval,oval,True
+face shape detector/oval/e984a2ec9861188c7da9221543364667.jpg,e984a2ec9861188c7da9221543364667.jpg,coracao,coracao,True
+face shape detector/oval/ee164468846389322c94721673808283.jpg,ee164468846389322c94721673808283.jpg,oval,coracao,False
+face shape detector/oval/f21ca9c3e337984bd925c11656712840.jpg,f21ca9c3e337984bd925c11656712840.jpg,quadrado,quadrado,True
+face shape detector/oval/ff8fe1a9006a81b00ec75f1657837374.jpeg,ff8fe1a9006a81b00ec75f1657837374.jpeg,coracao,coracao,True
+face shape detector/oval/images (1).jpg,images (1).jpg,coracao,coracao,True
+face shape detector/oval/images.jpg,images.jpg,coracao,coracao,True
+face shape detector/oval/mt7215_m0.jpg,mt7215_m0.jpg,losango,losango,True
+face shape detector/oval/oval (107).jpg,oval (107).jpg,oval,oval,True
+face shape detector/oval/oval (133).jpg,oval (133).jpg,coracao,redondo,False
+face shape detector/oval/oval (227).jpg,oval (227).jpg,redondo,coracao,False
+face shape detector/oval/oval (254).jpg,oval (254).jpg,coracao,losango,False
+face shape detector/oval/oval (257).jpg,oval (257).jpg,redondo,redondo,True
+face shape detector/oval/oval (30).jpg,oval (30).jpg,oval,losango,False
+face shape detector/oval/oval (451).jpg,oval (451).jpg,coracao,coracao,True
+face shape detector/oval/oval (457).jpg,oval (457).jpg,oval,oval,True
+face shape detector/oval/oval (47).jpg,oval (47).jpg,quadrado,quadrado,True
+face shape detector/oval/oval (50).jpg,oval (50).jpg,quadrado,redondo,False
+face shape detector/oval/oval (858).jpg,oval (858).jpg,coracao,coracao,True
+face shape detector/oval/oval (86).jpg,oval (86).jpg,quadrado,quadrado,True
+face shape detector/oval/oval (874).jpg,oval (874).jpg,coracao,redondo,False
+face shape detector/oval/oval (970).jpg,oval (970).jpg,coracao,redondo,False
+face shape detector/oval/oval11.jpg,oval11.jpg,oval,coracao,False
+face shape detector/oval/oval1202.jpg,oval1202.jpg,oval,oval,True
+face shape detector/oval/oval13.jpg,oval13.jpg,coracao,oval,False
+face shape detector/oval/oval4.jpg,oval4.jpg,coracao,coracao,True
+face shape detector/oval/pl7040_m0.jpg,pl7040_m0.jpg,losango,coracao,False
+face shape detector/quadrado/051806bd8cb07c3b707dac1590094566.jpeg,051806bd8cb07c3b707dac1590094566.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/0ff25b0ac9e376c4a32c271573443607.jpeg,0ff25b0ac9e376c4a32c271573443607.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/111b3be47f8b7bc45cd4031671665734.jpeg,111b3be47f8b7bc45cd4031671665734.jpeg,redondo,redondo,True
+face shape detector/quadrado/157070ee5db56a9aa02f9a1673307939.jpeg,157070ee5db56a9aa02f9a1673307939.jpeg,redondo,redondo,True
+face shape detector/quadrado/241c9fd16166c8b7625fc31582809049.jpeg,241c9fd16166c8b7625fc31582809049.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/26f5a506a62d2c264176b01647792656.jpg,26f5a506a62d2c264176b01647792656.jpg,oval,quadrado,False
+face shape detector/quadrado/2ba1b3003b16d008c97c061613004006.jpeg,2ba1b3003b16d008c97c061613004006.jpeg,quadrado,redondo,False
+face shape detector/quadrado/36fa655ff36df54e050b7b1573785427.jpg,36fa655ff36df54e050b7b1573785427.jpg,losango,coracao,False
+face shape detector/quadrado/3b97f60acbc31f392675041551912545.jpg,3b97f60acbc31f392675041551912545.jpg,quadrado,oval,False
+face shape detector/quadrado/53cea385ec5e6f161fb4791594154376.jpg,53cea385ec5e6f161fb4791594154376.jpg,quadrado,coracao,False
+face shape detector/quadrado/5699654a286aa500cf0e771526475647.jpeg,5699654a286aa500cf0e771526475647.jpeg,redondo,redondo,True
+face shape detector/quadrado/6bf6a79ed1eb43ba1648e71588043468.jpeg,6bf6a79ed1eb43ba1648e71588043468.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/720f698946c7f6ab08f6871566480888.jpg,720f698946c7f6ab08f6871566480888.jpg,quadrado,quadrado,True
+face shape detector/quadrado/720f698946c7f6ab08f6871597287006.jpg,720f698946c7f6ab08f6871597287006.jpg,quadrado,quadrado,True
+face shape detector/quadrado/720f698946c7f6ab08f6871662840719.jpg,720f698946c7f6ab08f6871662840719.jpg,quadrado,quadrado,True
+face shape detector/quadrado/897ffea0643330a9abd2f31673185146.jpeg,897ffea0643330a9abd2f31673185146.jpeg,quadrado,losango,False
+face shape detector/quadrado/8a60b3e825f410dd6bfc3e1650750152.jpg,8a60b3e825f410dd6bfc3e1650750152.jpg,quadrado,quadrado,True
+face shape detector/quadrado/8d37f392462c0f05ffe8351659135254.jpeg,8d37f392462c0f05ffe8351659135254.jpeg,coracao,coracao,True
+face shape detector/quadrado/94462b3573b734b986e9501667694425.jpg,94462b3573b734b986e9501667694425.jpg,quadrado,quadrado,True
+face shape detector/quadrado/b42a0e244d7531b45d796e1672770126.jpg,b42a0e244d7531b45d796e1672770126.jpg,redondo,redondo,True
+face shape detector/quadrado/b58389a14cd86bc929936c1665776978.jpg,b58389a14cd86bc929936c1665776978.jpg,quadrado,quadrado,True
+face shape detector/quadrado/bb8b6d84538cea1c1904871589386169.jpg,bb8b6d84538cea1c1904871589386169.jpg,quadrado,quadrado,True
+face shape detector/quadrado/be19e50060555b9bfc7a7d1665710865.jpg,be19e50060555b9bfc7a7d1665710865.jpg,quadrado,redondo,False
+face shape detector/quadrado/c4021d37017bf04b4825371660688166.jpeg,c4021d37017bf04b4825371660688166.jpeg,losango,oval,False
+face shape detector/quadrado/c41ed044361abd80139ac31604684789.jpeg,c41ed044361abd80139ac31604684789.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/d1c36be9c15d6c01616c821664408057.jpg,d1c36be9c15d6c01616c821664408057.jpg,quadrado,quadrado,True
+face shape detector/quadrado/d37b05607a6c5dfe91a87a1656510954.jpg,d37b05607a6c5dfe91a87a1656510954.jpg,quadrado,redondo,False
+face shape detector/quadrado/download (4).jpg,download (4).jpg,quadrado,oval,False
+face shape detector/quadrado/download (5).jpg,download (5).jpg,quadrado,quadrado,True
+face shape detector/quadrado/download (7).jpg,download (7).jpg,quadrado,quadrado,True
+face shape detector/quadrado/download (8).jpg,download (8).jpg,quadrado,quadrado,True
+face shape detector/quadrado/download.jpg,download.jpg,quadrado,quadrado,True
+face shape detector/quadrado/e31e4a8910aab467cedbf71596468979.jpg,e31e4a8910aab467cedbf71596468979.jpg,quadrado,coracao,False
+face shape detector/quadrado/e4ef343f02e60d2e6a2d151670083940.jpeg,e4ef343f02e60d2e6a2d151670083940.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/e7a98be9036181f50ca13a1578512428.jpg,e7a98be9036181f50ca13a1578512428.jpg,quadrado,quadrado,True
+face shape detector/quadrado/e9d369ea24113a1f4ae15e1543074499.jpeg,e9d369ea24113a1f4ae15e1543074499.jpeg,coracao,coracao,True
+face shape detector/quadrado/eabdfa94248be96e48d8571674523086.jpg,eabdfa94248be96e48d8571674523086.jpg,quadrado,quadrado,True
+face shape detector/quadrado/eb3e8677b0221f0ed77e361673720022.jpeg,eb3e8677b0221f0ed77e361673720022.jpeg,quadrado,oval,False
+face shape detector/quadrado/ec84df8f86f8f68238bb1d1633234387.jpg,ec84df8f86f8f68238bb1d1633234387.jpg,quadrado,oval,False
+face shape detector/quadrado/ed78e1d9205cdec64510731591529937.jpeg,ed78e1d9205cdec64510731591529937.jpeg,quadrado,quadrado,True
+face shape detector/quadrado/f6358946a8af9d75c43f9b1648494109.jpg,f6358946a8af9d75c43f9b1648494109.jpg,losango,losango,True
+face shape detector/quadrado/fbcbf396817c8604a101721647470101.jpeg,fbcbf396817c8604a101721647470101.jpeg,redondo,redondo,True
+face shape detector/quadrado/images (4).jpg,images (4).jpg,quadrado,quadrado,True
+face shape detector/quadrado/images (5).jpg,images (5).jpg,losango,coracao,False
+face shape detector/quadrado/images (6).jpg,images (6).jpg,quadrado,quadrado,True
+face shape detector/quadrado/images.jpg,images.jpg,quadrado,quadrado,True
+face shape detector/quadrado/mt6507_m0.jpg,mt6507_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/mt6689_w0.jpg,mt6689_w0.jpg,quadrado,redondo,False
+face shape detector/quadrado/mt6690_w0.jpg,mt6690_w0.jpg,quadrado,redondo,False
+face shape detector/quadrado/mt6809_m0.jpg,mt6809_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/mt6834_w0.jpg,mt6834_w0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/pl5291_m0.jpg,pl5291_m0.jpg,quadrado,oval,False
+face shape detector/quadrado/pl5316_m0.jpg,pl5316_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/pl5421_m0.jpg,pl5421_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/pl7142_w0.jpg,pl7142_w0.jpg,quadrado,redondo,False
+face shape detector/quadrado/pl7170_w0.jpg,pl7170_w0.jpg,quadrado,oval,False
+face shape detector/quadrado/pl7772_w0.jpg,pl7772_w0.jpg,quadrado,redondo,False
+face shape detector/quadrado/pm0137_m0.jpg,pm0137_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/pm0454_m0.jpg,pm0454_m0.jpg,quadrado,quadrado,True
+face shape detector/quadrado/quadrado2.jpg,quadrado2.jpg,quadrado,oval,False
+face shape detector/quadrado/quadrado4.jpg,quadrado4.jpg,quadrado,oval,False
+face shape detector/quadrado/square (191).jpg,square (191).jpg,losango,redondo,False
+face shape detector/quadrado/square (351).jpg,square (351).jpg,quadrado,quadrado,True
+face shape detector/quadrado/square (373).jpg,square (373).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (50).jpg,square (50).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (653).jpg,square (653).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (656).jpg,square (656).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (722).jpg,square (722).jpg,quadrado,quadrado,True
+face shape detector/quadrado/square (748).jpg,square (748).jpg,quadrado,quadrado,True
+face shape detector/quadrado/square (880).jpg,square (880).jpg,redondo,redondo,True
+face shape detector/quadrado/square (908).jpg,square (908).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (95).jpg,square (95).jpg,redondo,coracao,False
+face shape detector/quadrado/square (958).jpg,square (958).jpg,quadrado,redondo,False
+face shape detector/quadrado/square (975).jpg,square (975).jpg,quadrado,quadrado,True
+face shape detector/quadrado/square (991).jpg,square (991).jpg,quadrado,redondo,False
+face shape detector/redondo/02c1117b33b701b8edf3ba1662828792.jpg,02c1117b33b701b8edf3ba1662828792.jpg,redondo,redondo,True
+face shape detector/redondo/046ab88f50dc06263afb4c1651882948.jpeg,046ab88f50dc06263afb4c1651882948.jpeg,redondo,redondo,True
+face shape detector/redondo/0c420990de87ae317359b61669862171.jpeg,0c420990de87ae317359b61669862171.jpeg,redondo,redondo,True
+face shape detector/redondo/11c209958be09d878ace481667697291.jpeg,11c209958be09d878ace481667697291.jpeg,oval,oval,True
+face shape detector/redondo/13de1eae6052269057db631518611274.jpeg,13de1eae6052269057db631518611274.jpeg,redondo,redondo,True
+face shape detector/redondo/1d874c45560887b80131141660949601.jpeg,1d874c45560887b80131141660949601.jpeg,quadrado,quadrado,True
+face shape detector/redondo/23f256c363f36e27e250541535635196.jpg,23f256c363f36e27e250541535635196.jpg,oval,oval,True
+face shape detector/redondo/2ed9f75f15708ddb74abc91653106091.jpeg,2ed9f75f15708ddb74abc91653106091.jpeg,redondo,redondo,True
+face shape detector/redondo/2f75283faf83daa65aea951671233940.png,2f75283faf83daa65aea951671233940.png,oval,quadrado,False
+face shape detector/redondo/33871e11e0d555d127885d1603516715.jpg,33871e11e0d555d127885d1603516715.jpg,redondo,redondo,True
+face shape detector/redondo/4a00d3fe7491b16df40d751675948066.jpeg,4a00d3fe7491b16df40d751675948066.jpeg,quadrado,oval,False
+face shape detector/redondo/4a1a96dde9b0c076f379281609263053.jpeg,4a1a96dde9b0c076f379281609263053.jpeg,redondo,quadrado,False
+face shape detector/redondo/5332c72d7eaf4f02c4cbbe1601951048.jpg,5332c72d7eaf4f02c4cbbe1601951048.jpg,redondo,redondo,True
+face shape detector/redondo/587cf80d3a6eee5f6d5e8d1655225455.jpeg,587cf80d3a6eee5f6d5e8d1655225455.jpeg,quadrado,quadrado,True
+face shape detector/redondo/6bf80a9ea35d90ff52f5981601491232.jpg,6bf80a9ea35d90ff52f5981601491232.jpg,oval,oval,True
+face shape detector/redondo/6f467f9ee0406f61c171ac1660164899.jpeg,6f467f9ee0406f61c171ac1660164899.jpeg,redondo,redondo,True
+face shape detector/redondo/720f698946c7f6ab08f6871604963237.jpg,720f698946c7f6ab08f6871604963237.jpg,redondo,redondo,True
+face shape detector/redondo/720f698946c7f6ab08f6871654282080.jpg,720f698946c7f6ab08f6871654282080.jpg,oval,oval,True
+face shape detector/redondo/720f698946c7f6ab08f6871654638605.jpg,720f698946c7f6ab08f6871654638605.jpg,redondo,coracao,False
+face shape detector/redondo/720f698946c7f6ab08f6871671120001.jpg,720f698946c7f6ab08f6871671120001.jpg,redondo,quadrado,False
+face shape detector/redondo/730b773ce358068b09382b1575923030.jpg,730b773ce358068b09382b1575923030.jpg,oval,quadrado,False
+face shape detector/redondo/8e089aca476e6786838b4b1673738491.jpeg,8e089aca476e6786838b4b1673738491.jpeg,quadrado,redondo,False
+face shape detector/redondo/8ef9fa160224886ca8d5431660781838.jpeg,8ef9fa160224886ca8d5431660781838.jpeg,redondo,losango,False
+face shape detector/redondo/91caa3943c4f28660e3aee1668231348.jpeg,91caa3943c4f28660e3aee1668231348.jpeg,redondo,quadrado,False
+face shape detector/redondo/9b90c3509e0597c52107dd1560908252.jpg,9b90c3509e0597c52107dd1560908252.jpg,oval,quadrado,False
+face shape detector/redondo/9ecc844eceebda18d2246e1662441716.jpeg,9ecc844eceebda18d2246e1662441716.jpeg,redondo,redondo,True
+face shape detector/redondo/a8a461c1c0a431f844927e1544131115.jpeg,a8a461c1c0a431f844927e1544131115.jpeg,redondo,redondo,True
+face shape detector/redondo/aba954ee4c5c81b4e902041652567644.jpeg,aba954ee4c5c81b4e902041652567644.jpeg,oval,losango,False
+face shape detector/redondo/bc67f14682917c01136c481653934397.jpeg,bc67f14682917c01136c481653934397.jpeg,redondo,coracao,False
+face shape detector/redondo/bd1163f18e3cbba9a1bcd01535828711.jpeg,bd1163f18e3cbba9a1bcd01535828711.jpeg,redondo,quadrado,False
+face shape detector/redondo/c544df7afd5fa520f4d5071662003558.jpg,c544df7afd5fa520f4d5071662003558.jpg,redondo,redondo,True
+face shape detector/redondo/c60330a1f26f37325616611657807007.jpeg,c60330a1f26f37325616611657807007.jpeg,redondo,quadrado,False
+face shape detector/redondo/cad5247c443470b56dbf5f1591498824.jpg,cad5247c443470b56dbf5f1591498824.jpg,redondo,redondo,True
+face shape detector/redondo/d00cd28ef79d08f0e927c61652069011.jpg,d00cd28ef79d08f0e927c61652069011.jpg,quadrado,quadrado,True
+face shape detector/redondo/download (4).jpg,download (4).jpg,quadrado,redondo,False
+face shape detector/redondo/download (5).jpg,download (5).jpg,quadrado,quadrado,True
+face shape detector/redondo/download.jpg,download.jpg,quadrado,quadrado,True
+face shape detector/redondo/ea2c64f799cd7fee52d8da1577404523.jpeg,ea2c64f799cd7fee52d8da1577404523.jpeg,oval,quadrado,False
+face shape detector/redondo/eb64ed0e5683c7e8da437a1588651494.jpeg,eb64ed0e5683c7e8da437a1588651494.jpeg,coracao,coracao,True
+face shape detector/redondo/f3720a4968a1bb0f0568221660941118.jpeg,f3720a4968a1bb0f0568221660941118.jpeg,redondo,oval,False
+face shape detector/redondo/f4025e20cc84323cb8f5c21649981675.jpeg,f4025e20cc84323cb8f5c21649981675.jpeg,quadrado,quadrado,True
+face shape detector/redondo/images.jpg,images.jpg,losango,losango,True
+face shape detector/redondo/pl5157_m0.jpg,pl5157_m0.jpg,redondo,quadrado,False
+face shape detector/redondo/pl5371_w0.jpg,pl5371_w0.jpg,redondo,redondo,True
+face shape detector/redondo/pl6584_w0.jpg,pl6584_w0.jpg,redondo,quadrado,False
+face shape detector/redondo/pl7487_w0.jpg,pl7487_w0.jpg,redondo,quadrado,False
+face shape detector/redondo/pl7778_w0.jpg,pl7778_w0.jpg,redondo,redondo,True
+face shape detector/redondo/redondo1.jpg,redondo1.jpg,oval,oval,True
+face shape detector/redondo/redondo10.jpg,redondo10.jpg,quadrado,quadrado,True
+face shape detector/redondo/redondo11.jpg,redondo11.jpg,oval,oval,True
+face shape detector/redondo/redondo12.jpg,redondo12.jpg,redondo,redondo,True
+face shape detector/redondo/redondo2.jpg,redondo2.jpg,quadrado,oval,False
+face shape detector/redondo/redondo3.jpg,redondo3.jpg,redondo,oval,False
+face shape detector/redondo/redondo4.jpg,redondo4.jpg,redondo,quadrado,False
+face shape detector/redondo/redondo5.jpg,redondo5.jpg,quadrado,quadrado,True
+face shape detector/redondo/redondo6.jpg,redondo6.jpg,quadrado,quadrado,True
+face shape detector/redondo/redondo7.jpg,redondo7.jpg,quadrado,quadrado,True
+face shape detector/redondo/round (104).jpg,round (104).jpg,redondo,redondo,True
+face shape detector/redondo/round (116).jpg,round (116).jpg,redondo,redondo,True
+face shape detector/redondo/round (151).jpg,round (151).jpg,redondo,quadrado,False
+face shape detector/redondo/round (167).jpg,round (167).jpg,quadrado,quadrado,True
+face shape detector/redondo/round (251).jpg,round (251).jpg,redondo,redondo,True
+face shape detector/redondo/round (284).jpg,round (284).jpg,redondo,redondo,True
+face shape detector/redondo/round (314).jpg,round (314).jpg,redondo,quadrado,False
+face shape detector/redondo/round (370).jpg,round (370).jpg,redondo,redondo,True
+face shape detector/redondo/round (403).jpg,round (403).jpg,redondo,redondo,True
+face shape detector/redondo/round (450).jpg,round (450).jpg,redondo,quadrado,False
+face shape detector/redondo/round (691).jpg,round (691).jpg,redondo,redondo,True
+face shape detector/redondo/round (751).jpg,round (751).jpg,losango,losango,True
+face shape detector/redondo/round (960).jpg,round (960).jpg,oval,quadrado,False
+face shape detector/redondo/round (963).jpg,round (963).jpg,quadrado,quadrado,True

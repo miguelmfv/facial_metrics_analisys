@@ -1,0 +1,61 @@
+CSV: resultados\test-miguel-1\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv
+Linhas: 1177  |  features: 29  |  modelos de armacao: 186  |  classes de armacao: 5
+Modelo de rosto: modelo_formato_rosto_rotulagem_manual.joblib  |  classes: ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+Conferencia: argmax das probabilidades == 'rosto_top1' do CSV em 1177 de 1177 linhas.
+
+Tamanho de cada fold de teste (linhas / modelos distintos):
+  fold 1: 294 linhas, 48 modelos
+  fold 2: 295 linhas, 47 modelos
+  fold 3: 294 linhas, 45 modelos
+  fold 4: 294 linhas, 46 modelos
+
+==============================================================================
+FOLD A FOLD (mesmas particoes nos dois conjuntos)
+==============================================================================
+                           acuracia  acuracia_balanceada  f1_macro    top3
+conjunto             fold                                                 
+features+probs_rosto 1       0.4388               0.4670    0.4457  0.9082
+                     2       0.4508               0.4878    0.4627  0.8780
+                     3       0.4048               0.4095    0.3882  0.8810
+                     4       0.3946               0.4183    0.4036  0.8878
+features             1       0.4524               0.4701    0.4458  0.8776
+                     2       0.4475               0.4824    0.4531  0.8746
+                     3       0.4252               0.4264    0.4062  0.8639
+                     4       0.3776               0.3839    0.3735  0.8639
+
+==============================================================================
+DIFERENCA PAREADA: (sem rosto) - (com rosto), por fold
+==============================================================================
+
+acuracia:
+  com rosto 0.4222  |  sem rosto 0.4256  |  diferenca +0.0034
+  por fold: +0.0136, -0.0034, +0.0204, -0.0170
+  desvio da DIFERENCA: 0.0146  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0296
+  o sinal MUDA entre folds -- nao ha efeito  |  |diferenca| < desvio entre folds
+
+acuracia_balanceada:
+  com rosto 0.4456  |  sem rosto 0.4407  |  diferenca -0.0049
+  por fold: +0.0031, -0.0054, +0.0170, -0.0344
+  desvio da DIFERENCA: 0.0188  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0388
+  o sinal MUDA entre folds -- nao ha efeito  |  |diferenca| < desvio entre folds
+
+f1_macro:
+  com rosto 0.4250  |  sem rosto 0.4196  |  diferenca -0.0054
+  por fold: +0.0001, -0.0095, +0.0179, -0.0301
+  desvio da DIFERENCA: 0.0173  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0321
+  o sinal MUDA entre folds -- nao ha efeito  |  |diferenca| < desvio entre folds
+
+top3:
+  com rosto 0.8887  |  sem rosto 0.8700  |  diferenca -0.0187
+  por fold: -0.0306, -0.0034, -0.0170, -0.0238
+  desvio da DIFERENCA: 0.0101  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0118
+  MESMO SINAL nos 4 folds  |  |diferenca| >= desvio entre folds
+
+Referencias do acaso nesta base:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.236
+  acuracia_classe_majoritaria: 0.295
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.791
+
+Saidas em resultados\medicao-artefatos-novos: pareado-base-completa-por-fold.csv, pareado-base-completa-resumo.json

@@ -1,0 +1,40 @@
+{
+  "arquivo": "modelos\\modelo_formato_armacao_base_limpa_onehot.joblib",
+  "escolhido": "features+rosto_onehot | Random Forest (mais regularizada)",
+  "motivo": "vantagem de 0.014 em top-3 sobre o melhor compativel, acima do desvio entre folds (0.010). EXIGE mudanca no pacote antes de servir",
+  "procedencia": {
+    "modelo_escolhido": "Random Forest (mais regularizada)",
+    "csv": "resultados\\test-miguel-1\\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv",
+    "base": "1177 linhas da base de armacoes limpas pelo autor com uma tabela de visagismo de fonte propria; 5 classes de armacao (sem coracao e sem gatinho). Ver resultados/test-miguel-2/README.md.",
+    "linhas": 1177,
+    "grupos": 186,
+    "modelo_rosto": "modelo_formato_rosto_rotulagem_manual.joblib",
+    "classes_de_rosto": [
+      "coracao",
+      "losango",
+      "oval",
+      "quadrado",
+      "redondo"
+    ],
+    "folds": 4,
+    "seed": 42,
+    "treinado_em": "2026-11-29",
+    "sklearn": "1.9.1",
+    "python": "3.13.5",
+    "decisoes": [
+      "D-79",
+      "D-80",
+      "D-81"
+    ]
+  },
+  "metricas_do_escolhido": {
+    "acuracia": 0.41631211806756596,
+    "acuracia_desvio": 0.024333010726975964,
+    "acuracia_balanceada": 0.4757181395971681,
+    "acuracia_balanceada_desvio": 0.02805634788688737,
+    "f1_macro": 0.39646914556804286,
+    "top3": 0.9031419347399977,
+    "top3_desvio": 0.010075963262731797
+  },
+  "ressalva": "Treinado em base filtrada por uma tabela de visagismo. O rotulo da armacao e, em parte, funcao do formato de rosto previsto, e nenhuma metrica deste artefato e comparavel com as medidas na base completa (acuracia 0,27 contra baseline 0,269). A pergunta que ele responde e 'o modelo reproduz a tabela?', nao 'as pessoas usam a armacao que o visagismo recomenda?'. O p = 0,176 do teste de permutacao segue valido e nao e refutado por nada aqui."
+}

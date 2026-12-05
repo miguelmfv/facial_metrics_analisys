@@ -1,0 +1,40 @@
+{
+  "arquivo": "C:\\Users\\migue\\AppData\\Local\\Temp\\claude\\db4f1c54c2c77ea8\\6a387d29-d202-4944-a09e-89c4b4df07c6\\scratchpad\\descartavel-nao-servir.joblib",
+  "escolhido": "features+probs_rosto | Random Forest (sua config)",
+  "motivo": "conjunto forcado por --conjunto=features+probs_rosto. A regra automatica teria escolhido 'features+rosto_onehot | Random Forest (mais regularizada)' (vantagem de 0.014 em top-3 sobre o melhor compativel, acima do desvio entre folds (0.010). EXIGE mudanca no pacote antes de servir)",
+  "procedencia": {
+    "modelo_escolhido": "Random Forest (sua config)",
+    "csv": "resultados\\test-miguel-1\\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv",
+    "base": "1177 linhas da base de armacoes limpas pelo autor com uma tabela de visagismo de fonte propria; 5 classes de armacao (sem coracao e sem gatinho). Ver resultados/test-miguel-2/README.md.",
+    "linhas": 1177,
+    "grupos": 186,
+    "modelo_rosto": "modelo_formato_rosto_rotulagem_manual.joblib",
+    "classes_de_rosto": [
+      "coracao",
+      "losango",
+      "oval",
+      "quadrado",
+      "redondo"
+    ],
+    "folds": 4,
+    "seed": 42,
+    "treinado_em": "2026-11-30",
+    "sklearn": "1.9.1",
+    "python": "3.13.5",
+    "decisoes": [
+      "D-79",
+      "D-80",
+      "D-81"
+    ]
+  },
+  "metricas_do_escolhido": {
+    "acuracia": 0.42223567393058914,
+    "acuracia_desvio": 0.02325723749820951,
+    "acuracia_balanceada": 0.4456308089128226,
+    "acuracia_balanceada_desvio": 0.03274981274853332,
+    "f1_macro": 0.42504660912642656,
+    "top3": 0.8887092124985587,
+    "top3_desvio": 0.011778724069059762
+  },
+  "ressalva": "Treinado em base filtrada por uma tabela de visagismo. O rotulo da armacao e, em parte, funcao do formato de rosto previsto, e nenhuma metrica deste artefato e comparavel com as medidas na base completa (acuracia 0,27 contra baseline 0,269). A pergunta que ele responde e 'o modelo reproduz a tabela?', nao 'as pessoas usam a armacao que o visagismo recomenda?'. O p = 0,176 do teste de permutacao segue valido e nao e refutado por nada aqui."
+}

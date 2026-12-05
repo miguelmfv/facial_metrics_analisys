@@ -1,0 +1,10 @@
+file_name,linha_a,linha_b,dmax_features,rotulo_validado_a,rotulo_validado_b,source_type_a,source_type_b,relative_path_a,relative_path_b
+0f6068ffe4aa39e56b1da91657303595.jpg,2,83,0.0,losango,oval,diamante,oval,face shape detector/diamante/0f6068ffe4aa39e56b1da91657303595.jpg,face shape detector/oval/0f6068ffe4aa39e56b1da91657303595.jpg
+10548b9802b1be12e875a11659226298.jpg,3,84,0.0,losango,quadrado,diamante,oval,face shape detector/diamante/10548b9802b1be12e875a11659226298.jpg,face shape detector/oval/10548b9802b1be12e875a11659226298.jpg
+2fa8dd6b226fb2ee6e47ad1647287762.jpeg,8,87,0.0,losango,quadrado,diamante,oval,face shape detector/diamante/2fa8dd6b226fb2ee6e47ad1647287762.jpeg,face shape detector/oval/2fa8dd6b226fb2ee6e47ad1647287762.jpeg
+3f9052b0bf5b0c1b3577181601677009.jpg,10,90,0.0,quadrado,quadrado,diamante,oval,face shape detector/diamante/3f9052b0bf5b0c1b3577181601677009.jpg,face shape detector/oval/3f9052b0bf5b0c1b3577181601677009.jpg
+5d5d2d30b9bcbe8b2112c81649945458.jpg,15,161,0.0,redondo,losango,diamante,quadrado,face shape detector/diamante/5d5d2d30b9bcbe8b2112c81649945458.jpg,face shape detector/quadrado/5d5d2d30b9bcbe8b2112c81649945458.jpg
+ba29db458b1851ae7994bb1532821998.jpg,33,111,0.0,oval,oval,diamante,oval,face shape detector/diamante/ba29db458b1851ae7994bb1532821998.jpg,face shape detector/oval/ba29db458b1851ae7994bb1532821998.jpg
+e277ee39b3e584e8d784521548643313.jpg,49,183,0.0,quadrado,quadrado,diamante,quadrado,face shape detector/diamante/e277ee39b3e584e8d784521548643313.jpg,face shape detector/quadrado/e277ee39b3e584e8d784521548643313.jpg
+241c9fd16166c8b7625fc31582809049.jpeg,154,234,0.0,quadrado,quadrado,quadrado,redondo,face shape detector/quadrado/241c9fd16166c8b7625fc31582809049.jpeg,face shape detector/redondo/241c9fd16166c8b7625fc31582809049.jpeg
+bb8b6d84538cea1c1904871589386169.jpg,172,256,0.0,quadrado,quadrado,quadrado,redondo,face shape detector/quadrado/bb8b6d84538cea1c1904871589386169.jpg,face shape detector/redondo/bb8b6d84538cea1c1904871589386169.jpg

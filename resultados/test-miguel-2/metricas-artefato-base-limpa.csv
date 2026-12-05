@@ -1,0 +1,21 @@
+conjunto,estimador,acuracia,acuracia_desvio,acuracia_balanceada,acuracia_balanceada_desvio,f1_macro,top3,top3_desvio
+features+probs_rosto,Random Forest (sua config),0.42224,0.02326,0.44563,0.03275,0.42505,0.88871,0.01178
+features+probs_rosto,Random Forest (mais regularizada),0.41036,0.01961,0.46441,0.02724,0.39283,0.8751,0.0074
+features+probs_rosto,Baseline: classe majoritaria,0.29482,0.0019,0.2,0.0,0.09108,,
+features+probs_rosto,Baseline: sorteio por proporcao,0.24384,0.01216,0.20109,0.01218,0.20068,,
+features+probs_rosto,Tabela de consulta (rosto -> armacao mais frequente),0.4469,0.00322,0.41117,0.0214,0.39935,0.92523,0.00593
+features+rosto_onehot,Random Forest (sua config),0.44349,0.01372,0.46284,0.02281,0.44101,0.89635,0.01137
+features+rosto_onehot,Random Forest (mais regularizada),0.41631,0.02433,0.47572,0.02806,0.39647,0.90314,0.01008
+features+rosto_onehot,Baseline: classe majoritaria,0.29482,0.0019,0.2,0.0,0.09108,,
+features+rosto_onehot,Baseline: sorteio por proporcao,0.24384,0.01216,0.20109,0.01218,0.20068,,
+features+rosto_onehot,Tabela de consulta (rosto -> armacao mais frequente),0.4469,0.00322,0.41117,0.0214,0.39935,0.92523,0.00593
+features,Random Forest (sua config),0.42564,0.0296,0.44071,0.03882,0.41964,0.87,0.00615
+features,Random Forest (mais regularizada),0.39421,0.01758,0.44967,0.02886,0.37177,0.85555,0.00994
+features,Baseline: classe majoritaria,0.29482,0.0019,0.2,0.0,0.09108,,
+features,Baseline: sorteio por proporcao,0.24384,0.01216,0.20109,0.01218,0.20068,,
+features,Tabela de consulta (rosto -> armacao mais frequente),0.4469,0.00322,0.41117,0.0214,0.39935,0.92523,0.00593
+probs_rosto,Random Forest (sua config),0.39592,0.01137,0.42764,0.01743,0.39716,0.88105,0.01467
+probs_rosto,Random Forest (mais regularizada),0.38572,0.01158,0.44759,0.02156,0.35934,0.87933,0.02073
+probs_rosto,Baseline: classe majoritaria,0.29482,0.0019,0.2,0.0,0.09108,,
+probs_rosto,Baseline: sorteio por proporcao,0.24384,0.01216,0.20109,0.01218,0.20068,,
+probs_rosto,Tabela de consulta (rosto -> armacao mais frequente),0.4469,0.00322,0.41117,0.0214,0.39935,0.92523,0.00593

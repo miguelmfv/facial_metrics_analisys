@@ -1,0 +1,128 @@
+{
+  "gerado_em": "2026-11-26",
+  "aviso_visagismo": "Recomendacao baseada em regras de visagismo declaradas, nao aprendidas dos dados deste projeto. A tabela de regras e um rascunho ainda nao revisado pelo autor, construida a partir de guias de optometria e de otica que se declaram orientacao e nao regra. Este trabalho nao encontrou relacao estatisticamente detectavel entre formato de rosto e a armacao que as pessoas usam (p = 0,176), portanto esta sugestao e um criterio estetico declarado, nao uma previsao.",
+  "entrada": {
+    "csv_tipo": "arquivos_csv/faces-frame-type-frame-id.csv",
+    "csv_forma": "arquivos_csv/faces-frame-form-frame-id.csv",
+    "linhas": 2832,
+    "modelos_de_armacao": 208
+  },
+  "modelo_rosto": {
+    "arquivo": "modelo_formato_rosto_rotulagem_manual.joblib",
+    "classes": [
+      "coracao",
+      "losango",
+      "oval",
+      "quadrado",
+      "redondo"
+    ],
+    "linhas_validas": 2832
+  },
+  "distribuicao_rosto_previsto": {
+    "coracao": 709,
+    "losango": 576,
+    "quadrado": 565,
+    "redondo": 524,
+    "oval": 458
+  },
+  "filtro": {
+    "criterio": "visagismo_compativel",
+    "limiar_confianca": 0.0,
+    "linhas_mantidas": 1361,
+    "modelos_de_armacao_mantidos": 199,
+    "por_classe_de_armacao": {
+      "retangular": {
+        "linhas": 347,
+        "modelos": 55
+      },
+      "ovalado": {
+        "linhas": 335,
+        "modelos": 32
+      },
+      "quadrado": {
+        "linhas": 252,
+        "modelos": 50
+      },
+      "redondo": {
+        "linhas": 217,
+        "modelos": 47
+      },
+      "gatinho": {
+        "linhas": 162,
+        "modelos": 16
+      },
+      "aviador": {
+        "linhas": 48,
+        "modelos": 10
+      }
+    }
+  },
+  "contagem_por_criterio": {
+    "visagismo_compativel": {
+      "True": 1361,
+      "False": 762,
+      "sem_regra": 709
+    },
+    "visagismo_compativel_top2": {
+      "False": 1313,
+      "True": 810,
+      "sem_regra": 709
+    },
+    "visagismo_compativel_convergente": {
+      "False": 1410,
+      "True": 713,
+      "sem_regra": 709
+    }
+  },
+  "limiares_de_confianca": [
+    {
+      "limiar_confianca": 0.0,
+      "linhas_acima_do_limiar": 2832,
+      "mantidas_pelo_filtro": 1361,
+      "modelos_de_armacao_restantes": 199,
+      "classes_de_armacao_restantes": 6,
+      "fracao_da_base_original": 0.4806
+    },
+    {
+      "limiar_confianca": 0.3,
+      "linhas_acima_do_limiar": 2730,
+      "mantidas_pelo_filtro": 1310,
+      "modelos_de_armacao_restantes": 199,
+      "classes_de_armacao_restantes": 6,
+      "fracao_da_base_original": 0.4626
+    },
+    {
+      "limiar_confianca": 0.4,
+      "linhas_acima_do_limiar": 1823,
+      "mantidas_pelo_filtro": 788,
+      "modelos_de_armacao_restantes": 185,
+      "classes_de_armacao_restantes": 6,
+      "fracao_da_base_original": 0.2782
+    },
+    {
+      "limiar_confianca": 0.5,
+      "linhas_acima_do_limiar": 676,
+      "mantidas_pelo_filtro": 228,
+      "modelos_de_armacao_restantes": 114,
+      "classes_de_armacao_restantes": 6,
+      "fracao_da_base_original": 0.0805
+    },
+    {
+      "limiar_confianca": 0.6,
+      "linhas_acima_do_limiar": 107,
+      "mantidas_pelo_filtro": 48,
+      "modelos_de_armacao_restantes": 39,
+      "classes_de_armacao_restantes": 6,
+      "fracao_da_base_original": 0.0169
+    },
+    {
+      "limiar_confianca": 0.7,
+      "linhas_acima_do_limiar": 1,
+      "mantidas_pelo_filtro": 0,
+      "modelos_de_armacao_restantes": 0,
+      "classes_de_armacao_restantes": 0,
+      "fracao_da_base_original": 0.0
+    }
+  ],
+  "ressalva_metodologica": "A base filtrada responde a pergunta B (um modelo reproduz a regra de visagismo a partir da geometria facial?), nao a pergunta A (as pessoas usam a armacao que o visagismo recomenda?). O p = 0,176 do teste de permutacao sobre a base completa nao e refutado por nenhuma metrica obtida sobre esta base filtrada, e as duas medidas tem de ser reportadas lado a lado."
+}

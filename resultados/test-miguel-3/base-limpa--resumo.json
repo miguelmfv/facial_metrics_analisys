@@ -1,0 +1,113 @@
+{
+  "gerado_em": "2026-11-29",
+  "pergunta": "Quanto o formato da armacao e previsivel a partir SO das features faciais, sem nenhuma coluna de formato de rosto na entrada?",
+  "entrada": {
+    "csv": "resultados\\test-miguel-1\\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv",
+    "linhas": 1177,
+    "modelos_de_armacao": 186,
+    "classes": [
+      "aviador",
+      "ovalado",
+      "quadrado",
+      "redondo",
+      "retangular"
+    ],
+    "distribuicao": {
+      "retangular": 347,
+      "redondo": 332,
+      "quadrado": 252,
+      "ovalado": 157,
+      "aviador": 89
+    },
+    "n_features": 29,
+    "features": [
+      "h_w",
+      "pos_sobrancelha",
+      "pos_olho",
+      "pos_nariz",
+      "pos_boca",
+      "terco_testa",
+      "terco_meio",
+      "terco_baixo",
+      "boca_queixo",
+      "larg_testa_sobr",
+      "larg_sobrancelha",
+      "larg_olho",
+      "larg_nariz",
+      "larg_boca",
+      "larg_mandibula",
+      "larg_queixo",
+      "testa_maca",
+      "mandib_maca",
+      "mandib_testa",
+      "queixo_mandib",
+      "maca_vs_max",
+      "ang_queixo",
+      "ang_queixo_largo",
+      "ang_mand_dir",
+      "ang_mand_esq",
+      "ang_mand",
+      "area_ret",
+      "circularidade",
+      "olhos_larg"
+    ],
+    "colunas_de_rosto_descartadas": [],
+    "modelos_em_mais_de_uma_classe": 9
+  },
+  "validacao": {
+    "esquema": "StratifiedGroupKFold",
+    "folds": 4,
+    "agrupado_por": "model_id",
+    "seed": 42
+  },
+  "metricas": {
+    "Baseline: classe majoritaria": {
+      "acuracia": 0.2948201314424075,
+      "acuracia_desvio": 0.0019022003853445748,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.0910761154855643,
+      "top3": NaN,
+      "top3_desvio": NaN
+    },
+    "Baseline: sorteio por proporcao": {
+      "acuracia": 0.24384296091317886,
+      "acuracia_desvio": 0.012163664474542639,
+      "acuracia_balanceada": 0.2010914168981443,
+      "acuracia_balanceada_desvio": 0.012181262069005936,
+      "f1_macro": 0.20067524182814245,
+      "top3": NaN,
+      "top3_desvio": NaN
+    },
+    "Random Forest (sua config)": {
+      "acuracia": 0.4256399169837426,
+      "acuracia_desvio": 0.029596698217639626,
+      "acuracia_balanceada": 0.44070768652190473,
+      "acuracia_balanceada_desvio": 0.038815965340290914,
+      "f1_macro": 0.4196417908147957,
+      "top3": 0.8700046120142971,
+      "top3_desvio": 0.0061496367372479875
+    },
+    "Random Forest (mais regularizada)": {
+      "acuracia": 0.3942119220569584,
+      "acuracia_desvio": 0.017581272458296507,
+      "acuracia_balanceada": 0.4496661264810243,
+      "acuracia_balanceada_desvio": 0.028857645928346994,
+      "f1_macro": 0.3717712760388914,
+      "top3": 0.8555517122103078,
+      "top3_desvio": 0.009941602406727116
+    }
+  },
+  "referencias_do_acaso": {
+    "acuracia_uniforme": 0.2,
+    "acuracia_por_proporcao": 0.23583350958508772,
+    "acuracia_classe_majoritaria": 0.29481733220050976,
+    "top3_uniforme": 0.6,
+    "top3_ranking_fixo_das_3_mais_frequentes": 0.7909940526762956
+  },
+  "melhor_random_forest": "Random Forest (mais regularizada)",
+  "ambiente": {
+    "sklearn": "1.9.1",
+    "python": "3.13.5"
+  }
+}

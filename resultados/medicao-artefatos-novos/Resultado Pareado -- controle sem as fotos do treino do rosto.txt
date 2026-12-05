@@ -1,0 +1,62 @@
+Controle de contaminacao: 78 linhas descartadas porque a foto esta em arquivos_csv/faces-rotulagem-manual.csv, a base de treino do classificador de rosto.
+CSV: resultados\test-miguel-1\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv
+Linhas: 1099  |  features: 29  |  modelos de armacao: 185  |  classes de armacao: 5
+Modelo de rosto: modelo_formato_rosto_rotulagem_manual.joblib  |  classes: ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+Conferencia: argmax das probabilidades == 'rosto_top1' do CSV em 1099 de 1099 linhas.
+
+Tamanho de cada fold de teste (linhas / modelos distintos):
+  fold 1: 275 linhas, 45 modelos
+  fold 2: 276 linhas, 49 modelos
+  fold 3: 273 linhas, 45 modelos
+  fold 4: 275 linhas, 46 modelos
+
+==============================================================================
+FOLD A FOLD (mesmas particoes nos dois conjuntos)
+==============================================================================
+                           acuracia  acuracia_balanceada  f1_macro    top3
+conjunto             fold                                                 
+features+probs_rosto 1       0.4618               0.4699    0.4623  0.9018
+                     2       0.4167               0.4464    0.4130  0.9058
+                     3       0.4029               0.4417    0.4058  0.8901
+                     4       0.4145               0.4503    0.4286  0.8582
+features             1       0.4327               0.4374    0.4362  0.8800
+                     2       0.3986               0.4197    0.3949  0.8696
+                     3       0.4066               0.4229    0.4034  0.9121
+                     4       0.3818               0.4258    0.3949  0.8255
+
+==============================================================================
+DIFERENCA PAREADA: (sem rosto) - (com rosto), por fold
+==============================================================================
+
+acuracia:
+  com rosto 0.4240  |  sem rosto 0.4049  |  diferenca -0.0191
+  por fold: -0.0291, -0.0181, +0.0037, -0.0327
+  desvio da DIFERENCA: 0.0142  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0225
+  o sinal MUDA entre folds -- nao ha efeito  |  |diferenca| < desvio entre folds
+
+acuracia_balanceada:
+  com rosto 0.4521  |  sem rosto 0.4264  |  diferenca -0.0256
+  por fold: -0.0325, -0.0267, -0.0188, -0.0245
+  desvio da DIFERENCA: 0.0049  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0107
+  MESMO SINAL nos 4 folds  |  |diferenca| >= desvio entre folds
+
+f1_macro:
+  com rosto 0.4274  |  sem rosto 0.4073  |  diferenca -0.0201
+  por fold: -0.0261, -0.0181, -0.0024, -0.0337
+  desvio da DIFERENCA: 0.0116  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0217
+  MESMO SINAL nos 4 folds  |  |diferenca| < desvio entre folds
+
+top3:
+  com rosto 0.8890  |  sem rosto 0.8718  |  diferenca -0.0172
+  por fold: -0.0218, -0.0362, +0.0220, -0.0327
+  desvio da DIFERENCA: 0.0232  |  desvio ENTRE FOLDS (o maior dos dois conjuntos): 0.0310
+  o sinal MUDA entre folds -- nao ha efeito  |  |diferenca| < desvio entre folds
+
+Referencias do acaso nesta base:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.234
+  acuracia_classe_majoritaria: 0.296
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.783
+
+Saidas em resultados\medicao-artefatos-novos: pareado-sem-contaminacao-por-fold.csv, pareado-sem-contaminacao-resumo.json

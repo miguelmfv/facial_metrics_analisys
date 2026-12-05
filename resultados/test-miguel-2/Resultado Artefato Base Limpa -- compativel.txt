@@ -1,0 +1,74 @@
+CSV: resultados\test-miguel-1\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv
+Linhas: 1177  |  features: 29  |  modelos de armacao: 186  |  classes de armacao: 5
+Modelo de rosto: modelo_formato_rosto_rotulagem_manual.joblib  |  classes: ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+Conferencia: argmax das probabilidades == 'rosto_top1' do CSV em 1177 de 1177 linhas.
+
+Linhas e modelos distintos por classe de armacao:
+            linhas  modelos
+classe                     
+retangular     347       55
+redondo        332       47
+quadrado       252       50
+ovalado        157       32
+aviador         89       11
+
+==============================================================================
+MEDIDO (4 folds agrupados por model_id)
+==============================================================================
+                                                                            acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro   top3  top3_desvio
+conjunto              estimador                                                                                                                                                     
+features+probs_rosto  Random Forest (sua config)                               0.422            0.023                0.446                       0.033     0.425  0.889        0.012
+                      Random Forest (mais regularizada)                        0.410            0.020                0.464                       0.027     0.393  0.875        0.007
+                      Baseline: classe majoritaria                             0.295            0.002                0.200                       0.000     0.091    NaN          NaN
+                      Baseline: sorteio por proporcao                          0.244            0.012                0.201                       0.012     0.201    NaN          NaN
+                      Tabela de consulta (rosto -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925        0.006
+features+rosto_onehot Random Forest (sua config)                               0.443            0.014                0.463                       0.023     0.441  0.896        0.011
+                      Random Forest (mais regularizada)                        0.416            0.024                0.476                       0.028     0.396  0.903        0.010
+                      Baseline: classe majoritaria                             0.295            0.002                0.200                       0.000     0.091    NaN          NaN
+                      Baseline: sorteio por proporcao                          0.244            0.012                0.201                       0.012     0.201    NaN          NaN
+                      Tabela de consulta (rosto -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925        0.006
+features              Random Forest (sua config)                               0.426            0.030                0.441                       0.039     0.420  0.870        0.006
+                      Random Forest (mais regularizada)                        0.394            0.018                0.450                       0.029     0.372  0.856        0.010
+                      Baseline: classe majoritaria                             0.295            0.002                0.200                       0.000     0.091    NaN          NaN
+                      Baseline: sorteio por proporcao                          0.244            0.012                0.201                       0.012     0.201    NaN          NaN
+                      Tabela de consulta (rosto -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925        0.006
+probs_rosto           Random Forest (sua config)                               0.396            0.011                0.428                       0.017     0.397  0.881        0.015
+                      Random Forest (mais regularizada)                        0.386            0.012                0.448                       0.022     0.359  0.879        0.021
+                      Baseline: classe majoritaria                             0.295            0.002                0.200                       0.000     0.091    NaN          NaN
+                      Baseline: sorteio por proporcao                          0.244            0.012                0.201                       0.012     0.201    NaN          NaN
+                      Tabela de consulta (rosto -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925        0.006
+
+Referencias do acaso:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.236
+  acuracia_classe_majoritaria: 0.295
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.791
+
+==============================================================================
+ESCOLHIDO: features+probs_rosto | Random Forest (sua config)
+==============================================================================
+Motivo: conjunto forcado por --conjunto=features+probs_rosto. A regra automatica teria escolhido 'features+rosto_onehot | Random Forest (mais regularizada)' (vantagem de 0.014 em top-3 sobre o melhor compativel, acima do desvio entre folds (0.010). EXIGE mudanca no pacote antes de servir)
+
+Contra a tabela de consulta de 5 linhas no mesmo conjunto: acuracia 0.422 contra 0.447, top-3 0.889 contra 0.925.
+ATENCAO: o top-3 do modelo NAO supera o da tabela de consulta. O artefato
+         reproduz a regra injetada na limpeza; ele nao acrescenta acerto a
+         uma tabela de cinco linhas. Isso nao impede o uso, e e o achado
+         que tem de viajar com a recomendacao.
+
+Artefato salvo em: modelos\modelo_formato_armacao_base_limpa.joblib
+
+==============================================================================
+PROVA DE CARGA E DE INFERENCIA
+==============================================================================
+carregar_armacao() com as classes esperadas default RECUSOU:
+  ModeloIncompativelError: O modelo em 'modelos\modelo_formato_armacao_base_limpa.joblib' preve as classes ['aviador', 'ovalado', 'quadrado', 'redondo', 'retangular'], mas eram esperadas ['aviador', 'coracao', 'gatinho', 'ovalado', 'quadrado', 'redondo', 'retangular'].
+  Se as classes obtidas forem formatos de ROSTO (diamante, oval, quadrado, redondo), este arquivo e o modelo de rosto, nao o de armacao.
+  Se o artefato foi treinado com --excluir, carregue com classes_esperadas=None e saiba que o ranking nao cobre as classes excluidas.
+carregar_armacao() com classes_esperadas=None: OK
+
+Uma medicao da propria base:
+  rosto previsto: coracao  |  armacao real: aviador
+  ranking pelo CAMINHO DE PRODUCAO: 1. aviador, 2. retangular, 3. redondo
+  conjunto_entrada: features+probs_rosto
+  supera o ranking fixo das 3 mais frequentes? True

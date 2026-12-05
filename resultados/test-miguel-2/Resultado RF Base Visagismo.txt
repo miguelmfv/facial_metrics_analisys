@@ -1,0 +1,111 @@
+CSV: resultados\test-miguel-1\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv
+Linhas: 1177  |  features: 29  |  modelos de armacao: 186  |  classes de armacao: 5
+
+Linhas e modelos distintos por classe de armacao:
+            linhas  modelos
+classe                     
+retangular     347       55
+redondo        332       47
+quadrado       252       50
+ovalado        157       32
+aviador         89       11
+
+Distribuicao de rosto_top1:
+rosto_top1
+oval        415
+losango     285
+redondo     233
+quadrado    205
+coracao      39
+
+==============================================================================
+A TABELA QUE A BASE CARREGA (rosto_top1 x frame_shape)
+==============================================================================
+frame_shape  aviador  ovalado  quadrado  redondo  retangular  total
+rosto_top1                                                         
+coracao           39        0         0        0           0     39
+losango           33        0         0      115         137    285
+oval              17       71       117       98         112    415
+quadrado           0       86         0      119           0    205
+redondo            0        0       135        0          98    233
+total             89      157       252      332         347   1177
+
+Cada linha mostra com quais formatos de armacao aquele formato de rosto sobreviveu a limpeza. E a tabela de visagismo aplicada, lida de volta a partir dos dados.
+AVISO: 9 dos 186 modelos de armacao aparecem em mais de uma classe de armacao. O agrupamento por modelo continua valido, mas esses modelos tem rotulo ambiguo na origem.
+
+==============================================================================
+MEDIDO (4 folds agrupados por model_id)
+==============================================================================
+                                                                                 acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro   top3
+conjunto              estimador                                                                                                                                             
+so features           Baseline: classe majoritaria                                  0.295            0.002                0.200                       0.000     0.091    NaN
+                      Baseline: sorteio por proporcao                               0.244            0.012                0.201                       0.012     0.201    NaN
+                      Random Forest (sua config)                                    0.426            0.030                0.441                       0.039     0.420  0.870
+                      Random Forest (mais regularizada)                             0.394            0.018                0.450                       0.029     0.372  0.856
+features + rosto_top1 Baseline: classe majoritaria                                  0.295            0.002                0.200                       0.000     0.091    NaN
+                      Baseline: sorteio por proporcao                               0.244            0.012                0.201                       0.012     0.201    NaN
+                      Tabela de consulta (rosto_top1 -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925
+                      Random Forest (sua config)                                    0.443            0.014                0.463                       0.023     0.441  0.896
+                      Random Forest (mais regularizada)                             0.416            0.024                0.476                       0.028     0.396  0.903
+so rosto_top1         Baseline: classe majoritaria                                  0.295            0.002                0.200                       0.000     0.091    NaN
+                      Baseline: sorteio por proporcao                               0.244            0.012                0.201                       0.012     0.201    NaN
+                      Tabela de consulta (rosto_top1 -> armacao mais frequente)     0.447            0.003                0.411                       0.021     0.399  0.925
+                      Random Forest (sua config)                                    0.394            0.040                0.460                       0.017     0.366  0.893
+                      Random Forest (mais regularizada)                             0.376            0.037                0.461                       0.018     0.332  0.874
+
+Referencias do acaso:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.236
+  acuracia_classe_majoritaria: 0.295
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.791
+  teto do formato de rosto sozinho (tabela perfeita nesta base): 0.465
+    -- nenhum modelo que use apenas o formato de rosto pode passar disso.
+
+==============================================================================
+DETALHE DE: features + rosto_top1 | Random Forest (mais regularizada)
+==============================================================================
+Matriz de confusao (linhas = verdadeiro, colunas = previsto), fora-do-fold:
+            aviador  ovalado  quadrado  redondo  retangular
+aviador          51        2        15        4          17
+ovalado           0       96        35       20           6
+quadrado          5       38       186        1          22
+redondo          47      145        53       21          66
+retangular       25       55       121       10         136
+
+Relatorio por classe:
+              precision    recall  f1-score   support
+
+     aviador       0.40      0.57      0.47        89
+     ovalado       0.29      0.61      0.39       157
+    quadrado       0.45      0.74      0.56       252
+     redondo       0.38      0.06      0.11       332
+  retangular       0.55      0.39      0.46       347
+
+    accuracy                           0.42      1177
+   macro avg       0.41      0.48      0.40      1177
+weighted avg       0.43      0.42      0.37      1177
+
+As 12 features mais importantes (modelo reajustado em todas as linhas):
+rosto_eh_quadrado    0.1301
+rosto_eh_redondo     0.1171
+rosto_eh_coracao     0.1010
+rosto_eh_losango     0.0576
+larg_nariz           0.0533
+larg_mandibula       0.0521
+ang_mand             0.0501
+ang_queixo           0.0443
+larg_boca            0.0346
+mandib_maca          0.0325
+larg_queixo          0.0312
+rosto_eh_oval        0.0267
+
+Peso somado das 5 colunas de rosto_top1: 0.432 de 1,000
+
+Saidas em resultados\test-miguel-2:
+  resultados\test-miguel-2\metricas.csv
+  resultados\test-miguel-2\tabela-rosto-x-armacao-na-base-limpa.csv
+  resultados\test-miguel-2\matriz-confusao.csv
+  resultados\test-miguel-2\importancias.csv
+  resultados\test-miguel-2\predicoes-fora-do-fold.csv
+  resultados\test-miguel-2\resumo.json

@@ -1,0 +1,5 @@
+estimador,acuracia,acuracia_desvio,acuracia_balanceada,acuracia_balanceada_desvio,f1_macro
+Random Forest (config do artefato),0.453333,0.071802,0.454464,0.072558,0.446178
+Baseline: classe majoritaria,0.266667,0.0,0.25,0.0,0.105263
+Baseline: sorteio por proporcao,0.2,0.0,0.199107,0.004092,0.192455
+Baseline: uniforme,0.3,0.0,0.299554,0.006137,0.299496

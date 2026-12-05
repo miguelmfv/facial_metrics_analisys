@@ -1,0 +1,115 @@
+{
+  "artefato": "modelos/modelo_formato_rosto_rotulagem_manual.joblib",
+  "csv": "arquivos_csv\\faces-rotulagem-manual.csv",
+  "linhas": 300,
+  "features": 29,
+  "classes": [
+    "coracao",
+    "losango",
+    "oval",
+    "quadrado",
+    "redondo"
+  ],
+  "distribuicao": {
+    "quadrado": 107,
+    "oval": 60,
+    "redondo": 54,
+    "losango": 41,
+    "coracao": 38
+  },
+  "folds": 10,
+  "seed": 42,
+  "artefato_reproduzido": true,
+  "medido_em": "2026-11-30",
+  "sklearn": "1.9.1",
+  "python": "3.13.5",
+  "medido_nos_mesmos_folds": [
+    {
+      "estimador": "Random Forest (config do artefato)",
+      "acuracia": 0.57,
+      "acuracia_desvio": 0.04333333333333332,
+      "acuracia_balanceada": 0.5596363636363636,
+      "acuracia_balanceada_desvio": 0.044057271350610654,
+      "f1_macro": 0.5327027255286105,
+      "acuracia_por_fold": [
+        0.6,
+        0.5667,
+        0.5,
+        0.6333,
+        0.5333,
+        0.5333,
+        0.6333,
+        0.5333,
+        0.6,
+        0.5667
+      ]
+    },
+    {
+      "estimador": "Baseline: classe majoritaria",
+      "acuracia": 0.35666666666666663,
+      "acuracia_desvio": 0.015275252316519463,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.1051219512195122,
+      "acuracia_por_fold": [
+        0.3667,
+        0.3667,
+        0.3667,
+        0.3667,
+        0.3667,
+        0.3667,
+        0.3333,
+        0.3333,
+        0.3333,
+        0.3667
+      ]
+    },
+    {
+      "estimador": "Baseline: sorteio por proporcao",
+      "acuracia": 0.2533333333333333,
+      "acuracia_desvio": 0.039999999999999994,
+      "acuracia_balanceada": 0.2309090909090909,
+      "acuracia_balanceada_desvio": 0.04555262146478564,
+      "f1_macro": 0.22163648911474998,
+      "acuracia_por_fold": [
+        0.2,
+        0.2667,
+        0.2,
+        0.3333,
+        0.2333,
+        0.2667,
+        0.3,
+        0.2333,
+        0.2667,
+        0.2333
+      ]
+    },
+    {
+      "estimador": "Baseline: uniforme",
+      "acuracia": 0.21333333333333332,
+      "acuracia_desvio": 0.04,
+      "acuracia_balanceada": 0.1785151515151515,
+      "acuracia_balanceada_desvio": 0.04113773366768193,
+      "f1_macro": 0.17717267527793845,
+      "acuracia_por_fold": [
+        0.1667,
+        0.2667,
+        0.2,
+        0.2333,
+        0.2333,
+        0.2,
+        0.2667,
+        0.2333,
+        0.1333,
+        0.2
+      ]
+    }
+  ],
+  "referencias_calculadas": {
+    "acuracia_uniforme": 0.2,
+    "acuracia_por_proporcao": 0.23433333333333334,
+    "acuracia_classe_majoritaria": 0.3566666666666667
+  },
+  "comparavel_com_o_artefato_de_4_classes": false,
+  "por_que_nao": "base diferente (rotulagem manual do autor contra rotulo de pasta do scrape), 5 classes contra 4, desbalanceada contra aproximadamente balanceada, e n diferente. So a distancia de cada uma para o proprio acaso e comparavel."
+}

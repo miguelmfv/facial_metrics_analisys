@@ -1,0 +1,4 @@
+rodada,n,classes,acuracia,acc_balanceada,kappa_cohen
+"313 fotos, rotulo de pasta (4 classes)",313,4,0.4696,0.4693,0.2925
+"300 fotos, rotulo de pasta (4 classes)",300,4,0.4533,0.4545,0.2713
+"300 fotos, rotulagem manual (5 classes)",300,5,0.57,0.5613,0.4452

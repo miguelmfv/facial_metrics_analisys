@@ -1,0 +1,73 @@
+CSV: resultados\test-miguel-1\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv
+Alvo: frame_shape  |  grupo da CV: model_id
+Linhas: 1177  |  modelos de armacao: 186  |  classes: 5
+
+Features usadas (29): ['h_w', 'pos_sobrancelha', 'pos_olho', 'pos_nariz', 'pos_boca', 'terco_testa', 'terco_meio', 'terco_baixo', 'boca_queixo', 'larg_testa_sobr', 'larg_sobrancelha', 'larg_olho', 'larg_nariz', 'larg_boca', 'larg_mandibula', 'larg_queixo', 'testa_maca', 'mandib_maca', 'mandib_testa', 'queixo_mandib', 'maca_vs_max', 'ang_queixo', 'ang_queixo_largo', 'ang_mand_dir', 'ang_mand_esq', 'ang_mand', 'area_ret', 'circularidade', 'olhos_larg']
+Fora por nome: ['relative_path', 'file_name', 'pose_yaw', 'frame_shape', 'model_id', 'rosto_top1']
+Fora por serem de ROSTO: nenhuma coluna de rosto no CSV
+Conferido: nenhuma coluna de formato de rosto na entrada.
+
+Linhas e modelos distintos por classe de armacao:
+            linhas  modelos
+classe                     
+retangular     347       55
+redondo        332       47
+quadrado       252       50
+ovalado        157       32
+aviador         89       11
+AVISO: 9 modelos de armacao aparecem em mais de uma classe.
+
+==============================================================================
+MEDIDO (4 folds agrupados por model_id) -- SO FEATURES
+==============================================================================
+                                   acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro   top3  top3_desvio
+estimador                                                                                                                                  
+Baseline: classe majoritaria          0.295            0.002                0.200                       0.000     0.091    NaN          NaN
+Baseline: sorteio por proporcao       0.244            0.012                0.201                       0.012     0.201    NaN          NaN
+Random Forest (sua config)            0.426            0.030                0.441                       0.039     0.420  0.870        0.006
+Random Forest (mais regularizada)     0.394            0.018                0.450                       0.029     0.372  0.856        0.010
+
+Referencias do acaso:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.236
+  acuracia_classe_majoritaria: 0.295
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.791
+
+==============================================================================
+DETALHE DE: Random Forest (mais regularizada)
+==============================================================================
+Matriz de confusao fora-do-fold (linhas = verdadeiro, colunas = previsto):
+            aviador  ovalado  quadrado  redondo  retangular
+aviador          50        2        14        4          19
+ovalado           0       88        41       13          15
+quadrado          7       38       171        1          35
+redondo          46      128        66       13          79
+retangular       32       54       105       14         142
+
+Relatorio por classe:
+              precision    recall  f1-score   support
+
+     aviador       0.37      0.56      0.45        89
+     ovalado       0.28      0.56      0.38       157
+    quadrado       0.43      0.68      0.53       252
+     redondo       0.29      0.04      0.07       332
+  retangular       0.49      0.41      0.45       347
+
+    accuracy                           0.39      1177
+   macro avg       0.37      0.45      0.37      1177
+weighted avg       0.38      0.39      0.35      1177
+
+As 10 features mais importantes (modelo reajustado em todas as linhas):
+larg_mandibula      0.1078
+ang_mand            0.1049
+ang_queixo          0.0811
+larg_nariz          0.0776
+larg_queixo         0.0647
+mandib_maca         0.0631
+larg_boca           0.0626
+testa_maca          0.0473
+mandib_testa        0.0468
+ang_queixo_largo    0.0367
+
+Saidas em resultados\test-miguel-3 com o prefixo 'base-limpa'.

@@ -1,0 +1,128 @@
+{
+  "motivo": "ponto 4 da revisao do orientador: imagem identica em treino e teste; a avaliacao afetada precisa ser refeita",
+  "csv": "arquivos_csv\\faces-rotulagem-manual.csv",
+  "alvo": "rotulo_validado",
+  "estrategia": "sem-discordantes",
+  "validacao": "StratifiedKFold(10, shuffle, seed 42)",
+  "tolerancia_features": 1e-09,
+  "pares_identicos": 9,
+  "maior_diferenca_dentro_de_par": 0.0,
+  "pares_com_rotulo_discordante": 4,
+  "linhas_no_csv": 300,
+  "linhas_medidas": 287,
+  "linhas_descartadas": 13,
+  "arquivos_descartados": [
+    "0f6068ffe4aa39e56b1da91657303595.jpg",
+    "10548b9802b1be12e875a11659226298.jpg",
+    "2fa8dd6b226fb2ee6e47ad1647287762.jpeg",
+    "5d5d2d30b9bcbe8b2112c81649945458.jpg",
+    "0f6068ffe4aa39e56b1da91657303595.jpg",
+    "10548b9802b1be12e875a11659226298.jpg",
+    "2fa8dd6b226fb2ee6e47ad1647287762.jpeg",
+    "3f9052b0bf5b0c1b3577181601677009.jpg",
+    "ba29db458b1851ae7994bb1532821998.jpg",
+    "5d5d2d30b9bcbe8b2112c81649945458.jpg",
+    "e277ee39b3e584e8d784521548643313.jpg",
+    "241c9fd16166c8b7625fc31582809049.jpeg",
+    "bb8b6d84538cea1c1904871589386169.jpg"
+  ],
+  "distribuicao": {
+    "quadrado": 101,
+    "oval": 58,
+    "redondo": 53,
+    "coracao": 38,
+    "losango": 37
+  },
+  "folds": 10,
+  "seed": 42,
+  "medido_em": "2026-12-03",
+  "sklearn": "1.9.1",
+  "python": "3.13.5",
+  "medido_nos_mesmos_folds": [
+    {
+      "estimador": "Random Forest (config do artefato)",
+      "acuracia": 0.5716748768472906,
+      "acuracia_desvio": 0.07874226682615106,
+      "acuracia_balanceada": 0.5535757575757575,
+      "acuracia_balanceada_desvio": 0.0785199172851597,
+      "f1_macro": 0.5359676085868037,
+      "kappa_cohen": 0.44740302432610124,
+      "acuracia_por_fold": [
+        0.6552,
+        0.5517,
+        0.4828,
+        0.6207,
+        0.6897,
+        0.4138,
+        0.5172,
+        0.6071,
+        0.6071,
+        0.5714
+      ]
+    },
+    {
+      "estimador": "Baseline: classe majoritaria",
+      "acuracia": 0.35197044334975375,
+      "acuracia_desvio": 0.010648259271535596,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.10411740890688259,
+      "kappa_cohen": 0.0,
+      "acuracia_por_fold": [
+        0.3448,
+        0.3448,
+        0.3448,
+        0.3793,
+        0.3448,
+        0.3448,
+        0.3448,
+        0.3571,
+        0.3571,
+        0.3571
+      ]
+    },
+    {
+      "estimador": "Baseline: sorteio por proporcao",
+      "acuracia": 0.2503694581280788,
+      "acuracia_desvio": 0.07056134404584954,
+      "acuracia_balanceada": 0.22893939393939394,
+      "acuracia_balanceada_desvio": 0.07864395362448166,
+      "f1_macro": 0.22174458874458874,
+      "kappa_cohen": 0.01943490973811346,
+      "acuracia_por_fold": [
+        0.1379,
+        0.2414,
+        0.2069,
+        0.3793,
+        0.3103,
+        0.3103,
+        0.3103,
+        0.1786,
+        0.2143,
+        0.2143
+      ]
+    },
+    {
+      "estimador": "Baseline: uniforme",
+      "acuracia": 0.18842364532019704,
+      "acuracia_desvio": 0.06772727239414447,
+      "acuracia_balanceada": 0.1583030303030303,
+      "acuracia_balanceada_desvio": 0.06615606114392672,
+      "f1_macro": 0.15736173956762195,
+      "kappa_cohen": -0.031291446901699604,
+      "acuracia_por_fold": [
+        0.2069,
+        0.1379,
+        0.1724,
+        0.1034,
+        0.1379,
+        0.2759,
+        0.2069,
+        0.3214,
+        0.1071,
+        0.2143
+      ]
+    }
+  ],
+  "nenhum_artefato_gravado": true
+}

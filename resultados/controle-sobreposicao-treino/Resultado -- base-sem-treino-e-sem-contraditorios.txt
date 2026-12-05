@@ -1,0 +1,91 @@
+Classes excluidas ['coracao', 'gatinho']: 225 linhas removidas.
+Linhas: 2108 | Features: 29 (modo: derivadas)
+
+Linhas por classe e modelos (grupos) distintos por classe:
+            linhas  modelos
+classe                     
+aviador         80        7
+ovalado        396       28
+quadrado       491       44
+redondo        566       46
+retangular     575       55
+
+Features usadas (29): ['h_w', 'pos_sobrancelha', 'pos_olho', 'pos_nariz', 'pos_boca', 'terco_testa', 'terco_meio', 'terco_baixo', 'boca_queixo', 'larg_testa_sobr', 'larg_sobrancelha', 'larg_olho', 'larg_nariz', 'larg_boca', 'larg_mandibula', 'larg_queixo', 'testa_maca', 'mandib_maca', 'mandib_testa', 'queixo_mandib', 'maca_vs_max', 'ang_queixo', 'ang_queixo_largo', 'ang_mand_dir', 'ang_mand_esq', 'ang_mand', 'area_ret', 'circularidade', 'olhos_larg']
+
+O joblib e um dict com as chaves: ['modelo', 'features', 'alvo']
+Modelo de rosto: classes = ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+Distribuicao do rosto previsto (top1) nas imagens de review:
+rosto_top1
+coracao     24.3
+quadrado    20.6
+losango     20.4
+redondo     18.3
+oval        16.5
+(se quase tudo cair em uma classe, o modelo de rosto esta perdido nessas fotos)
+
+CSV com probabilidades salvo em: resultados/controle-sobreposicao-treino/base-sem-treino-e-sem-contraditorios--com-prob-rosto.csv
+
+==============================================================================
+RELACAO ARMACAO x ROSTO
+==============================================================================
+
+Probabilidade media de cada formato de rosto, por formato de armacao
+(uma media por modelo de armacao, depois media entre os modelos da classe):
+            n_modelos  p_rosto_coracao  p_rosto_losango  p_rosto_oval  p_rosto_quadrado  p_rosto_redondo
+classe                                                                                                  
+aviador             7            0.192            0.233         0.200             0.177            0.200
+ovalado            28            0.197            0.222         0.200             0.190            0.191
+quadrado           44            0.169            0.209         0.216             0.207            0.199
+redondo            46            0.182            0.216         0.206             0.192            0.204
+retangular         55            0.141            0.206         0.217             0.244            0.192
+
+Se todas as linhas forem parecidas, nao ha relacao.
+Amplitude (max - min entre classes) por formato de rosto:
+p_rosto_coracao     0.055
+p_rosto_losango     0.027
+p_rosto_oval        0.017
+p_rosto_quadrado    0.068
+p_rosto_redondo     0.013
+
+% das imagens por formato de rosto previsto (top1), por formato de armacao:
+col_0       coracao  losango  oval  quadrado  redondo
+row_0                                                
+aviador        26.2     25.0  10.0      17.5     21.2
+ovalado        29.0     19.9  15.9      19.4     15.7
+quadrado       23.6     19.6  18.5      18.9     19.3
+redondo        25.3     18.9  15.9      19.1     20.8
+retangular     20.3     22.1  16.7      24.7     16.2
+
+Teste de permutacao (5000 embaralhamentos do rotulo entre 180 modelos de armacao):
+  p global (algum formato de rosto difere entre armacoes): 0.0058
+  p p_rosto_coracao: 0.0028
+  p p_rosto_losango: 0.5393
+  p p_rosto_oval: 0.2446
+  p p_rosto_quadrado: 0.0012
+  p p_rosto_redondo: 0.7904
+  (com 5 testes por coluna, use p < 0.0100 como corte aproximado)
+
+==============================================================================
+COMPARACAO (media de 4 folds agrupados por modelo de armacao)
+==============================================================================
+                                                          acc_teste  acc_balanc.   bal±  f1_macro   top3
+conjunto               modelo                                                                           
+-                      Baseline: classe majoritaria           0.273        0.200  0.000     0.086    NaN
+                       Baseline: sorteio por proporcao        0.239        0.206  0.003     0.205    NaN
+so features            Regressao logistica                    0.240        0.238  0.006     0.215  0.686
+                       Random Forest (mais regularizada)      0.268        0.235  0.012     0.225  0.734
+                       HistGradientBoosting                   0.280        0.240  0.024     0.239  0.736
+features + prob. rosto Regressao logistica                    0.236        0.240  0.009     0.212  0.686
+                       Random Forest (mais regularizada)      0.262        0.227  0.014     0.219  0.730
+                       HistGradientBoosting                   0.278        0.235  0.021     0.234  0.740
+so prob. rosto         Regressao logistica                    0.232        0.208  0.022     0.190  0.619
+                       Random Forest (mais regularizada)      0.232        0.195  0.016     0.192  0.698
+                       HistGradientBoosting                   0.240        0.215  0.010     0.210  0.694
+
+Referencias do acaso:
+  acuracia: uniforme = 0.200 | por proporcao = 0.237 | majoritaria = 0.273
+  acuracia balanceada do acaso = 0.200
+  top3: uniforme = 0.600 | ranking fixo das 3 classes mais frequentes = 0.774
+
+Como ler: compare 'features + prob. rosto' com 'so features' usando acc_balanc.
+e f1_macro. Diferencas menores que o desvio (bal±) nao sao evidencia de ganho.

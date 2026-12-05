@@ -1,0 +1,69 @@
+CSV: arquivos_csv\faces-rotulagem-manual.csv
+Linhas: 300  |  features: 29  |  classes: 5
+
+Distribuicao do rotulo:
+rotulo_validado
+quadrado    107
+oval         60
+redondo      54
+losango      41
+coracao      38
+
+==============================================================================
+CONFERENCIA DO ARTEFATO NO DISCO
+==============================================================================
+arquivo: modelos/modelo_formato_rosto_rotulagem_manual.joblib
+chaves do pacote: ['alvo', 'features', 'modelo']
+alvo gravado: 'rotulo_validado'  |  alvo medido: 'rotulo_validado'
+classes do artefato: ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+classes da base:     ['coracao', 'losango', 'oval', 'quadrado', 'redondo']
+features do artefato == features de build(): True
+previsoes identicas entre o artefato e um RF reajustado com a mesma configuracao e seed: 300 de 300
+
+==============================================================================
+MEDIDO (10 folds estratificados, seed 42)
+==============================================================================
+                                    acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro
+estimador                                                                                                               
+Random Forest (config do artefato)    0.5700           0.0433               0.5596                      0.0441    0.5327
+Baseline: classe majoritaria          0.3567           0.0153               0.2000                      0.0000    0.1051
+Baseline: sorteio por proporcao       0.2533           0.0400               0.2309                      0.0456    0.2216
+Baseline: uniforme                    0.2133           0.0400               0.1785                      0.0411    0.1772
+
+Acuracia por fold:
+  Random Forest (config do artefato)     [0.6, 0.5667, 0.5, 0.6333, 0.5333, 0.5333, 0.6333, 0.5333, 0.6, 0.5667]
+  Baseline: classe majoritaria           [0.3667, 0.3667, 0.3667, 0.3667, 0.3667, 0.3667, 0.3333, 0.3333, 0.3333, 0.3667]
+  Baseline: sorteio por proporcao        [0.2, 0.2667, 0.2, 0.3333, 0.2333, 0.2667, 0.3, 0.2333, 0.2667, 0.2333]
+  Baseline: uniforme                     [0.1667, 0.2667, 0.2, 0.2333, 0.2333, 0.2, 0.2667, 0.2333, 0.1333, 0.2]
+
+Referencias calculadas das proporcoes (nao medidas):
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.234
+  acuracia_classe_majoritaria: 0.357
+
+Ganho sobre o chute na classe majoritaria, medido nos mesmos folds:
+  acuracia: +0.2133  (desvio entre folds do RF: 0.0433)
+  acuracia balanceada: +0.3596
+
+Matriz de confusao fora do fold (linhas = real, colunas = previsto):
+          coracao  losango  oval  quadrado  redondo
+coracao        28        3     1         1        5
+losango        15       15     7         2        2
+oval            9        5    28        14        4
+quadrado        3        1    16        67       20
+redondo         6        2     2        11       33
+
+              precision    recall  f1-score   support
+
+     coracao       0.46      0.74      0.57        38
+     losango       0.58      0.37      0.45        41
+        oval       0.52      0.47      0.49        60
+    quadrado       0.71      0.63      0.66       107
+     redondo       0.52      0.61      0.56        54
+
+    accuracy                           0.57       300
+   macro avg       0.56      0.56      0.55       300
+weighted avg       0.59      0.57      0.57       300
+
+
+Saidas em resultados\medicao-artefatos-novos com o prefixo 'rosto-rotulagem-manual--'.

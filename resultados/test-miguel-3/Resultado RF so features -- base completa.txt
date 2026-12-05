@@ -1,0 +1,73 @@
+CSV: resultados\test-miguel-1\review_com_prob_rosto.csv
+Alvo: frame_shape  |  grupo da CV: model_id
+Linhas: 2550  |  modelos de armacao: 192  |  classes: 5
+
+Features usadas (29): ['h_w', 'pos_sobrancelha', 'pos_olho', 'pos_nariz', 'pos_boca', 'terco_testa', 'terco_meio', 'terco_baixo', 'boca_queixo', 'larg_testa_sobr', 'larg_sobrancelha', 'larg_olho', 'larg_nariz', 'larg_boca', 'larg_mandibula', 'larg_queixo', 'testa_maca', 'mandib_maca', 'mandib_testa', 'queixo_mandib', 'maca_vs_max', 'ang_queixo', 'ang_queixo_largo', 'ang_mand_dir', 'ang_mand_esq', 'ang_mand', 'area_ret', 'circularidade', 'olhos_larg']
+Fora por nome: ['relative_path', 'file_name', 'pose_yaw', 'frame_shape', 'model_id', 'rosto_top1', 'rosto_top2']
+Fora por serem de ROSTO: ['p_rosto_coracao', 'p_rosto_losango', 'p_rosto_oval', 'p_rosto_quadrado', 'p_rosto_redondo']
+Conferido: nenhuma coluna de formato de rosto na entrada.
+
+Linhas e modelos distintos por classe de armacao:
+            linhas  modelos
+classe                     
+quadrado       686       54
+retangular     638       57
+redondo        607       47
+ovalado        472       32
+aviador        147       11
+AVISO: 9 modelos de armacao aparecem em mais de uma classe.
+
+==============================================================================
+MEDIDO (4 folds agrupados por model_id) -- SO FEATURES
+==============================================================================
+                                   acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro   top3  top3_desvio
+estimador                                                                                                                                  
+Baseline: classe majoritaria          0.269            0.003                0.200                       0.000     0.085    NaN          NaN
+Baseline: sorteio por proporcao       0.254            0.002                0.221                       0.002     0.221    NaN          NaN
+Random Forest (sua config)            0.270            0.009                0.242                       0.015     0.237  0.720        0.020
+Random Forest (mais regularizada)     0.262            0.022                0.249                       0.014     0.234  0.721        0.018
+
+Referencias do acaso:
+  acuracia_uniforme: 0.200
+  acuracia_por_proporcao: 0.229
+  acuracia_classe_majoritaria: 0.269
+  top3_uniforme: 0.600
+  top3_ranking_fixo_das_3_mais_frequentes: 0.757
+
+==============================================================================
+DETALHE DE: Random Forest (mais regularizada)
+==============================================================================
+Matriz de confusao fora-do-fold (linhas = verdadeiro, colunas = previsto):
+            aviador  ovalado  quadrado  redondo  retangular
+aviador          26       24        29       26          42
+ovalado          53      113        74       86         146
+quadrado         99      141       124      141         181
+redondo          72      133       119      116         167
+retangular       50      143        75       81         289
+
+Relatorio por classe:
+              precision    recall  f1-score   support
+
+     aviador       0.09      0.18      0.12       147
+     ovalado       0.20      0.24      0.22       472
+    quadrado       0.29      0.18      0.22       686
+     redondo       0.26      0.19      0.22       607
+  retangular       0.35      0.45      0.40       638
+
+    accuracy                           0.26      2550
+   macro avg       0.24      0.25      0.24      2550
+weighted avg       0.27      0.26      0.26      2550
+
+As 10 features mais importantes (modelo reajustado em todas as linhas):
+pos_olho            0.1210
+terco_meio          0.0661
+larg_testa_sobr     0.0480
+boca_queixo         0.0469
+olhos_larg          0.0392
+ang_mand_esq        0.0379
+larg_sobrancelha    0.0378
+pos_sobrancelha     0.0365
+testa_maca          0.0361
+terco_testa         0.0343
+
+Saidas em resultados\test-miguel-3 com o prefixo 'base-completa'.

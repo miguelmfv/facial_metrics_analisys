@@ -1,0 +1,86 @@
+{
+  "testa_alta": {
+    "coluna": "testa_maca",
+    "percentil": 0.5,
+    "valor": 0.9832885609486812,
+    "escala": 0.022903930712039777
+  },
+  "testa_muito_alta": {
+    "coluna": "testa_maca",
+    "percentil": 0.65,
+    "valor": 0.9894008764416575,
+    "escala": 0.022903930712039777
+  },
+  "testa_baixa": {
+    "coluna": "testa_maca",
+    "percentil": 0.35,
+    "valor": 0.9753015179146783,
+    "escala": 0.022903930712039777
+  },
+  "mandib_alta": {
+    "coluna": "mandib_maca",
+    "percentil": 0.65,
+    "valor": 0.6214410136051179,
+    "escala": 0.09290921981242439
+  },
+  "mandib_muito_alta": {
+    "coluna": "mandib_maca",
+    "percentil": 0.8,
+    "valor": 0.6599995052811332,
+    "escala": 0.09290921981242439
+  },
+  "mandib_baixa": {
+    "coluna": "mandib_maca",
+    "percentil": 0.35,
+    "valor": 0.5647518054188659,
+    "escala": 0.09290921981242439
+  },
+  "queixo_estreito": {
+    "coluna": "queixo_mandib",
+    "percentil": 0.3,
+    "valor": 0.7854918787787314,
+    "escala": 0.03815986269486449
+  },
+  "retangular": {
+    "coluna": "area_ret",
+    "percentil": 0.65,
+    "valor": 0.8164343854950561,
+    "escala": 0.014383148012255154
+  },
+  "curvo": {
+    "coluna": "circularidade",
+    "percentil": 0.7,
+    "valor": 0.9635004434830284,
+    "escala": 0.012334310497336798
+  },
+  "mandib_angulosa": {
+    "coluna": "ang_mand",
+    "percentil": 0.3,
+    "valor": 140.7450236059252,
+    "escala": 5.049116371271737
+  },
+  "mandib_afunilada": {
+    "coluna": "ang_mand",
+    "percentil": 0.7,
+    "valor": 144.58656793117794,
+    "escala": 5.049116371271737
+  },
+  "queixo_pontudo": {
+    "coluna": "ang_queixo",
+    "percentil": 0.3,
+    "valor": 126.54415969425082,
+    "escala": 8.295731530741676
+  },
+  "queixo_largo": {
+    "coluna": "ang_queixo",
+    "percentil": 0.7,
+    "valor": 132.94012085244287,
+    "escala": 8.295731530741676
+  },
+  "_fi": {
+    "coluna": "fi",
+    "percentil": 0.0,
+    "valor": 0.0,
+    "escala": 7.151214453653068
+  }
+}

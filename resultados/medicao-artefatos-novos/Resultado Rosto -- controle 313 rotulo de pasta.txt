@@ -1,0 +1,66 @@
+CSV: arquivos_csv\faces-formato-rosto-classificado.csv
+Linhas: 313  |  features: 29  |  classes: 4
+
+Distribuicao do rotulo:
+source_type
+diamante    82
+quadrado    81
+oval        75
+redondo     75
+
+==============================================================================
+CONFERENCIA DO ARTEFATO NO DISCO
+==============================================================================
+arquivo: modelos/modelo_formato_rosto_sem_linhas_branco.joblib
+chaves do pacote: ['alvo', 'features', 'modelo']
+alvo gravado: 'source_type'  |  alvo medido: 'source_type'
+classes do artefato: ['diamante', 'oval', 'quadrado', 'redondo']
+classes da base:     ['diamante', 'oval', 'quadrado', 'redondo']
+features do artefato == features de build(): True
+previsoes identicas entre o artefato e um RF reajustado com a mesma configuracao e seed: 313 de 313
+
+==============================================================================
+MEDIDO (10 folds estratificados, seed 42)
+==============================================================================
+                                    acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro
+estimador                                                                                                               
+Random Forest (config do artefato)    0.4694           0.0757               0.4691                      0.0780    0.4619
+Baseline: classe majoritaria          0.2619           0.0100               0.2500                      0.0000    0.1037
+Baseline: sorteio por proporcao       0.1917           0.0028               0.1902                      0.0022    0.1850
+Baseline: uniforme                    0.2621           0.0145               0.2627                      0.0139    0.2614
+
+Acuracia por fold:
+  Random Forest (config do artefato)     [0.375, 0.5312, 0.5938, 0.4839, 0.4194, 0.4516, 0.4516, 0.4516, 0.5806, 0.3548]
+  Baseline: classe majoritaria           [0.2812, 0.2812, 0.25, 0.2581, 0.2581, 0.2581, 0.2581, 0.2581, 0.2581, 0.2581]
+  Baseline: sorteio por proporcao        [0.1875, 0.1875, 0.1875, 0.1935, 0.1935, 0.1935, 0.1935, 0.1935, 0.1935, 0.1935]
+  Baseline: uniforme                     [0.25, 0.25, 0.25, 0.2581, 0.2581, 0.2581, 0.2581, 0.2581, 0.2903, 0.2903]
+
+Referencias calculadas das proporcoes (nao medidas):
+  acuracia_uniforme: 0.250
+  acuracia_por_proporcao: 0.250
+  acuracia_classe_majoritaria: 0.262
+
+Ganho sobre o chute na classe majoritaria, medido nos mesmos folds:
+  acuracia: +0.2075  (desvio entre folds do RF: 0.0757)
+  acuracia balanceada: +0.2191
+
+Matriz de confusao fora do fold (linhas = real, colunas = previsto):
+          diamante  oval  quadrado  redondo
+diamante        38    22        11       11
+oval            18    31        17        9
+quadrado        12     9        40       20
+redondo          8     9        20       38
+
+              precision    recall  f1-score   support
+
+    diamante       0.50      0.46      0.48        82
+        oval       0.44      0.41      0.42        75
+    quadrado       0.45      0.49      0.47        81
+     redondo       0.49      0.51      0.50        75
+
+    accuracy                           0.47       313
+   macro avg       0.47      0.47      0.47       313
+weighted avg       0.47      0.47      0.47       313
+
+
+Saidas em resultados\medicao-artefatos-novos com o prefixo 'rosto-controle-313-source-type--'.

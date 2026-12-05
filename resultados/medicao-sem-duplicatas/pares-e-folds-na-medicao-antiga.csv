@@ -1,0 +1,10 @@
+file_name,linha_a,linha_b,fold_a,fold_b,mesmo_fold,rotulo_a,rotulo_b,rotulo_discorda,acertou_a,acertou_b
+0f6068ffe4aa39e56b1da91657303595.jpg,2,83,3,1,False,losango,oval,True,False,True
+10548b9802b1be12e875a11659226298.jpg,3,84,1,1,True,losango,quadrado,True,False,True
+2fa8dd6b226fb2ee6e47ad1647287762.jpeg,8,87,6,1,False,losango,quadrado,True,False,True
+3f9052b0bf5b0c1b3577181601677009.jpg,10,90,1,9,False,quadrado,quadrado,False,False,False
+5d5d2d30b9bcbe8b2112c81649945458.jpg,15,161,6,5,False,redondo,losango,True,False,True
+ba29db458b1851ae7994bb1532821998.jpg,33,111,8,9,False,oval,oval,False,True,True
+e277ee39b3e584e8d784521548643313.jpg,49,183,2,8,False,quadrado,quadrado,False,False,False
+241c9fd16166c8b7625fc31582809049.jpeg,154,234,4,0,False,quadrado,quadrado,False,True,True
+bb8b6d84538cea1c1904871589386169.jpg,172,256,1,7,False,quadrado,quadrado,False,True,True

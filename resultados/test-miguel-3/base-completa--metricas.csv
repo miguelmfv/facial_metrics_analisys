@@ -1,0 +1,5 @@
+estimador,acuracia,acuracia_desvio,acuracia_balanceada,acuracia_balanceada_desvio,f1_macro,top3,top3_desvio
+Baseline: classe majoritaria,0.26902,0.0027,0.2,0.0,0.0848,,
+Baseline: sorteio por proporcao,0.25373,0.00236,0.22113,0.00195,0.22104,,
+Random Forest (sua config),0.2698,0.00944,0.2417,0.01465,0.23728,0.72045,0.02003
+Random Forest (mais regularizada),0.26205,0.02228,0.24875,0.0143,0.23355,0.72084,0.01806

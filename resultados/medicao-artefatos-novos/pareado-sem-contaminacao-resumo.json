@@ -1,0 +1,91 @@
+{
+  "pergunta": "tirar o formato de rosto previsto da entrada do classificador de armacao piora, melhora ou empata?",
+  "csv": "resultados\\test-miguel-1\\teste-miguel-visagismo-rostoEarmacao - review_com_prob_rosto.csv",
+  "linhas": 1099,
+  "linhas_descartadas_por_contaminacao": 78,
+  "sem_fotos_do_treino_do_rosto": true,
+  "grupos": 185,
+  "folds": 4,
+  "seed": 42,
+  "estimador": "Random Forest (sua config)",
+  "modelo_rosto": "modelo_formato_rosto_rotulagem_manual.joblib",
+  "classes_de_rosto": [
+    "coracao",
+    "losango",
+    "oval",
+    "quadrado",
+    "redondo"
+  ],
+  "medido_em": "2026-11-30",
+  "sklearn": "1.9.1",
+  "python": "3.13.5",
+  "referencias_do_acaso": {
+    "acuracia_uniforme": 0.2,
+    "acuracia_por_proporcao": 0.23438712171955484,
+    "acuracia_classe_majoritaria": 0.29572338489535943,
+    "top3_uniforme": 0.6,
+    "top3_ranking_fixo_das_3_mais_frequentes": 0.7834394904458599
+  },
+  "por_metrica": {
+    "acuracia": {
+      "com_rosto": 0.42399017649017645,
+      "sem_rosto": 0.4049223964441356,
+      "diferenca_media": -0.019067780046040914,
+      "diferenca_por_fold": [
+        -0.029090909090909056,
+        -0.018115942028985532,
+        0.00366300366300365,
+        -0.032727272727272716
+      ],
+      "desvio_da_diferenca": 0.014183083055146914,
+      "desvio_entre_folds_maior_dos_dois": 0.02245722944973785,
+      "mesmo_sinal_nos_4_folds": false,
+      "cabe_no_desvio_entre_folds": true
+    },
+    "acuracia_balanceada": {
+      "com_rosto": 0.452077217065194,
+      "sem_rosto": 0.42643640504947733,
+      "diferenca_media": -0.02564081201571665,
+      "diferenca_por_fold": [
+        -0.03250301402475314,
+        -0.026735642525116177,
+        -0.018776927110260355,
+        -0.024547664402736924
+      ],
+      "desvio_da_diferenca": 0.004914172309663412,
+      "desvio_entre_folds_maior_dos_dois": 0.010722916919299762,
+      "mesmo_sinal_nos_4_folds": true,
+      "cabe_no_desvio_entre_folds": false
+    },
+    "f1_macro": {
+      "com_rosto": 0.42741965868045,
+      "sem_rosto": 0.4073433805256319,
+      "diferenca_media": -0.02007627815481816,
+      "diferenca_por_fold": [
+        -0.026092476564530065,
+        -0.018064082187028763,
+        -0.0024073006438768974,
+        -0.03374125322383692
+      ],
+      "desvio_da_diferenca": 0.011609994464219828,
+      "desvio_entre_folds_maior_dos_dois": 0.02173862304302142,
+      "mesmo_sinal_nos_4_folds": true,
+      "cabe_no_desvio_entre_folds": true
+    },
+    "top3": {
+      "com_rosto": 0.8889767478897914,
+      "sem_rosto": 0.8717769187334405,
+      "diferenca_media": -0.017199829156350904,
+      "diferenca_por_fold": [
+        -0.021818181818181848,
+        -0.036231884057971064,
+        0.02197802197802201,
+        -0.032727272727272716
+      ],
+      "desvio_da_diferenca": 0.023235499878647817,
+      "desvio_entre_folds_maior_dos_dois": 0.030996972189863924,
+      "mesmo_sinal_nos_4_folds": false,
+      "cabe_no_desvio_entre_folds": true
+    }
+  }
+}

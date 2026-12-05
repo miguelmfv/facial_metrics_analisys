@@ -1,0 +1,76 @@
+CSV: arquivos_csv\faces-rotulagem-manual.csv
+Linhas no CSV: 300  |  features: 29  |  alvo: rotulo_validado
+
+==============================================================================
+PARES DE IMAGEM IDENTICA (29 features batendo ate 1e-09)
+==============================================================================
+pares encontrados: 9
+maior diferenca absoluta dentro de um par: 0
+  0f6068ffe4aa39e56b1da91657303595.jpg     linhas   2/ 83  rotulo_validado: losango / oval  -> DISCORDA  (dmax 0)
+  10548b9802b1be12e875a11659226298.jpg     linhas   3/ 84  rotulo_validado: losango / quadrado  -> DISCORDA  (dmax 0)
+  2fa8dd6b226fb2ee6e47ad1647287762.jpeg    linhas   8/ 87  rotulo_validado: losango / quadrado  -> DISCORDA  (dmax 0)
+  3f9052b0bf5b0c1b3577181601677009.jpg     linhas  10/ 90  rotulo_validado: quadrado / quadrado  -> IGUAL  (dmax 0)
+  5d5d2d30b9bcbe8b2112c81649945458.jpg     linhas  15/161  rotulo_validado: redondo / losango  -> DISCORDA  (dmax 0)
+  ba29db458b1851ae7994bb1532821998.jpg     linhas  33/111  rotulo_validado: oval / oval  -> IGUAL  (dmax 0)
+  e277ee39b3e584e8d784521548643313.jpg     linhas  49/183  rotulo_validado: quadrado / quadrado  -> IGUAL  (dmax 0)
+  241c9fd16166c8b7625fc31582809049.jpeg    linhas 154/234  rotulo_validado: quadrado / quadrado  -> IGUAL  (dmax 0)
+  bb8b6d84538cea1c1904871589386169.jpg     linhas 172/256  rotulo_validado: quadrado / quadrado  -> IGUAL  (dmax 0)
+
+pares em que o rotulo 'rotulo_validado' discorda entre as duas copias: 4
+
+==============================================================================
+ESTRATEGIA: primeira
+==============================================================================
+linhas descartadas: 9  ->  ficam 291 faces
+arquivos descartados: 0f6068ffe4aa39e56b1da91657303595.jpg, 10548b9802b1be12e875a11659226298.jpg, 2fa8dd6b226fb2ee6e47ad1647287762.jpeg, 3f9052b0bf5b0c1b3577181601677009.jpg, ba29db458b1851ae7994bb1532821998.jpg, 5d5d2d30b9bcbe8b2112c81649945458.jpg, e277ee39b3e584e8d784521548643313.jpg, 241c9fd16166c8b7625fc31582809049.jpeg, bb8b6d84538cea1c1904871589386169.jpg
+
+Distribuicao de 'rotulo_validado' nas 291 faces:
+rotulo_validado
+quadrado    101
+oval         58
+redondo      54
+losango      40
+coracao      38
+
+==============================================================================
+MEDIDO -- StratifiedKFold(10, shuffle, seed 42)
+==============================================================================
+                                    acuracia  acuracia_desvio  acuracia_balanceada  acuracia_balanceada_desvio  f1_macro  kappa_cohen
+estimador                                                                                                                            
+Random Forest (config do artefato)    0.5595           0.0832               0.5416                      0.0967    0.5224       0.4338
+Baseline: classe majoritaria          0.3471           0.0113               0.2000                      0.0000    0.1031       0.0000
+Baseline: sorteio por proporcao       0.2579           0.0608               0.2302                      0.0586    0.2232       0.0296
+Baseline: uniforme                    0.1855           0.0708               0.1543                      0.0708    0.1556      -0.0366
+
+Acuracia por fold:
+  Random Forest (config do artefato)     [0.7333, 0.5862, 0.6207, 0.5517, 0.5862, 0.4828, 0.4483, 0.4828, 0.6207, 0.4828]
+  Baseline: classe majoritaria           [0.3333, 0.3448, 0.3448, 0.3448, 0.3448, 0.3448, 0.3793, 0.3448, 0.3448, 0.3448]
+  Baseline: sorteio por proporcao        [0.2, 0.2759, 0.3448, 0.2759, 0.2414, 0.2414, 0.3793, 0.1724, 0.2414, 0.2069]
+  Baseline: uniforme                     [0.2, 0.2069, 0.0345, 0.2414, 0.1724, 0.2414, 0.1379, 0.2414, 0.1034, 0.2759]
+
+Ganho sobre o chute na classe majoritaria, medido nos mesmos folds:
+  acuracia: +0.2124  (desvio entre folds do RF: 0.0832)
+  acuracia balanceada: +0.3416
+
+Matriz de confusao fora do fold (linhas = real, colunas = previsto):
+          coracao  losango  oval  quadrado  redondo
+coracao        26        4     2         0        6
+losango        16       14     6         2        2
+oval            9        5    28        12        4
+quadrado        2        3    14        65       17
+redondo         6        3     2        13       30
+
+              precision    recall  f1-score   support
+
+     coracao       0.44      0.68      0.54        38
+     losango       0.48      0.35      0.41        40
+        oval       0.54      0.48      0.51        58
+    quadrado       0.71      0.64      0.67       101
+     redondo       0.51      0.56      0.53        54
+
+    accuracy                           0.56       291
+   macro avg       0.54      0.54      0.53       291
+weighted avg       0.57      0.56      0.56       291
+
+
+Saidas em resultados\medicao-sem-duplicatas com o prefixo 'primeira--rotulo-validado--'.
