@@ -1,0 +1,15 @@
+conjunto,estimador,acuracia,acuracia_desvio,acuracia_balanceada,acuracia_balanceada_desvio,f1_macro,top3
+so features,Baseline: classe majoritaria,0.29573,0.00183,0.2,0.0,0.09129,
+so features,Baseline: sorteio por proporcao,0.23113,0.0064,0.19758,0.00439,0.19602,
+so features,Random Forest (sua config),0.40492,0.01837,0.42644,0.00667,0.40734,0.87178
+so features,Random Forest (mais regularizada),0.39215,0.01734,0.45225,0.01413,0.37206,0.86265
+features + rosto_top1,Baseline: classe majoritaria,0.29573,0.00183,0.2,0.0,0.09129,
+features + rosto_top1,Baseline: sorteio por proporcao,0.23113,0.0064,0.19758,0.00439,0.19602,
+features + rosto_top1,Tabela de consulta (rosto_top1 -> armacao mais frequente),0.45856,0.02085,0.43812,0.02118,0.40431,0.92355
+features + rosto_top1,Random Forest (sua config),0.43579,0.02585,0.46379,0.01559,0.44243,0.90718
+features + rosto_top1,Random Forest (mais regularizada),0.42664,0.04766,0.48734,0.03049,0.41721,0.90442
+so rosto_top1,Baseline: classe majoritaria,0.29573,0.00183,0.2,0.0,0.09129,
+so rosto_top1,Baseline: sorteio por proporcao,0.23113,0.0064,0.19758,0.00439,0.19602,
+so rosto_top1,Tabela de consulta (rosto_top1 -> armacao mais frequente),0.45856,0.02085,0.43812,0.02118,0.40431,0.92355
+so rosto_top1,Random Forest (sua config),0.39046,0.03223,0.45962,0.00878,0.36385,0.89716
+so rosto_top1,Random Forest (mais regularizada),0.37227,0.05236,0.45662,0.00643,0.32933,0.90352

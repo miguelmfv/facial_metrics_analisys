@@ -1,0 +1,165 @@
+{
+  "gerado_em": "2026-12-06",
+  "entrada": {
+    "csv": "resultados\\controle-sobreposicao-treino\\base-visagismo-sem-imagens-do-treino.csv",
+    "linhas": 1099,
+    "modelos_de_armacao": 185,
+    "classes_de_armacao": [
+      "aviador",
+      "ovalado",
+      "quadrado",
+      "redondo",
+      "retangular"
+    ],
+    "distribuicao_armacao": {
+      "retangular": 325,
+      "redondo": 311,
+      "quadrado": 225,
+      "ovalado": 149,
+      "aviador": 89
+    },
+    "distribuicao_rosto_top1": {
+      "oval": 379,
+      "losango": 277,
+      "redondo": 213,
+      "quadrado": 191,
+      "coracao": 39
+    },
+    "modelos_em_mais_de_uma_classe": 9
+  },
+  "validacao": {
+    "esquema": "StratifiedGroupKFold",
+    "folds": 4,
+    "agrupado_por": "model_id",
+    "seed": 42
+  },
+  "metricas": {
+    "so features | Baseline: classe majoritaria": {
+      "acuracia": 0.2957272075750337,
+      "acuracia_desvio": 0.0018324958884134578,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.09129242822628957,
+      "top3": NaN
+    },
+    "so features | Baseline: sorteio por proporcao": {
+      "acuracia": 0.23113111526155003,
+      "acuracia_desvio": 0.006402004285680151,
+      "acuracia_balanceada": 0.19758479149536992,
+      "acuracia_balanceada_desvio": 0.004386909859307277,
+      "f1_macro": 0.1960249158039011,
+      "top3": NaN
+    },
+    "so features | Random Forest (sua config)": {
+      "acuracia": 0.4049223964441356,
+      "acuracia_desvio": 0.018373257435270095,
+      "acuracia_balanceada": 0.42643640504947733,
+      "acuracia_balanceada_desvio": 0.006674047677004855,
+      "f1_macro": 0.4073433805256319,
+      "top3": 0.8717769187334405
+    },
+    "so features | Random Forest (mais regularizada)": {
+      "acuracia": 0.3921452822539779,
+      "acuracia_desvio": 0.017339325463784548,
+      "acuracia_balanceada": 0.4522498128912428,
+      "acuracia_balanceada_desvio": 0.014125446811490854,
+      "f1_macro": 0.3720643771506246,
+      "top3": 0.8626526372178547
+    },
+    "features + rosto_top1 | Baseline: classe majoritaria": {
+      "acuracia": 0.2957272075750337,
+      "acuracia_desvio": 0.0018324958884134578,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.09129242822628957,
+      "top3": NaN
+    },
+    "features + rosto_top1 | Baseline: sorteio por proporcao": {
+      "acuracia": 0.23113111526155003,
+      "acuracia_desvio": 0.006402004285680151,
+      "acuracia_balanceada": 0.19758479149536992,
+      "acuracia_balanceada_desvio": 0.004386909859307277,
+      "f1_macro": 0.1960249158039011,
+      "top3": NaN
+    },
+    "features + rosto_top1 | Tabela de consulta (rosto_top1 -> armacao mais frequente)": {
+      "acuracia": 0.45855970116839684,
+      "acuracia_desvio": 0.02085257771453767,
+      "acuracia_balanceada": 0.43812196699259265,
+      "acuracia_balanceada_desvio": 0.021176764019964205,
+      "f1_macro": 0.40430826500022854,
+      "top3": 0.9235456934369979
+    },
+    "features + rosto_top1 | Random Forest (sua config)": {
+      "acuracia": 0.435788740245262,
+      "acuracia_desvio": 0.02584896946792368,
+      "acuracia_balanceada": 0.4637863300144002,
+      "acuracia_balanceada_desvio": 0.015590943890252933,
+      "f1_macro": 0.44243410359473145,
+      "top3": 0.9071753246753247
+    },
+    "features + rosto_top1 | Random Forest (mais regularizada)": {
+      "acuracia": 0.4266446958838263,
+      "acuracia_desvio": 0.04765895980773898,
+      "acuracia_balanceada": 0.4873416156579493,
+      "acuracia_balanceada_desvio": 0.03049039504988503,
+      "f1_macro": 0.41720652422791554,
+      "top3": 0.9044182628965238
+    },
+    "so rosto_top1 | Baseline: classe majoritaria": {
+      "acuracia": 0.2957272075750337,
+      "acuracia_desvio": 0.0018324958884134578,
+      "acuracia_balanceada": 0.2,
+      "acuracia_balanceada_desvio": 0.0,
+      "f1_macro": 0.09129242822628957,
+      "top3": NaN
+    },
+    "so rosto_top1 | Baseline: sorteio por proporcao": {
+      "acuracia": 0.23113111526155003,
+      "acuracia_desvio": 0.006402004285680151,
+      "acuracia_balanceada": 0.19758479149536992,
+      "acuracia_balanceada_desvio": 0.004386909859307277,
+      "f1_macro": 0.1960249158039011,
+      "top3": NaN
+    },
+    "so rosto_top1 | Tabela de consulta (rosto_top1 -> armacao mais frequente)": {
+      "acuracia": 0.45855970116839684,
+      "acuracia_desvio": 0.02085257771453767,
+      "acuracia_balanceada": 0.43812196699259265,
+      "acuracia_balanceada_desvio": 0.021176764019964205,
+      "f1_macro": 0.40430826500022854,
+      "top3": 0.9235456934369979
+    },
+    "so rosto_top1 | Random Forest (sua config)": {
+      "acuracia": 0.39045635523896394,
+      "acuracia_desvio": 0.03222996166814312,
+      "acuracia_balanceada": 0.4596219702908416,
+      "acuracia_balanceada_desvio": 0.008784155451557848,
+      "f1_macro": 0.36385006418462346,
+      "top3": 0.8971586384629863
+    },
+    "so rosto_top1 | Random Forest (mais regularizada)": {
+      "acuracia": 0.37227453705714575,
+      "acuracia_desvio": 0.0523575742210756,
+      "acuracia_balanceada": 0.4566160658356618,
+      "acuracia_balanceada_desvio": 0.006425493703944325,
+      "f1_macro": 0.32932848089024913,
+      "top3": 0.9035222748266227
+    }
+  },
+  "referencias_do_acaso": {
+    "acuracia_uniforme": 0.2,
+    "acuracia_por_proporcao": 0.23438712171955484,
+    "acuracia_classe_majoritaria": 0.29572338489535943,
+    "top3_uniforme": 0.6,
+    "top3_ranking_fixo_das_3_mais_frequentes": 0.7834394904458599
+  },
+  "teto_do_rosto_sozinho": 0.4585987261146497,
+  "estimador_detalhado": "features + rosto_top1 | Random Forest (mais regularizada)",
+  "peso_das_colunas_de_rosto": 0.4227611700030871,
+  "ambiente": {
+    "sklearn": "1.9.1",
+    "python": "3.13.5"
+  },
+  "ressalva": "A base foi limpa por uma tabela de visagismo, entao o rotulo da armacao ja e, em parte, funcao do formato de rosto. Comparar o Random Forest com a linha 'Tabela de consulta' e com o teto do rosto sozinho e o que separa aprendizado de reproducao da tabela injetada. Nenhuma metrica desta rodada e comparavel com as medidas na base completa."
+}

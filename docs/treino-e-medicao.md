@@ -38,11 +38,28 @@ o mesmo número — condição para um resultado ser conferível.
 
 **Entrada:** as 29 medidas faciais.
 **Saída:** uma das cinco classes, mais a distribuição de probabilidades.
-**Validação:** `StratifiedKFold`, 10 partições.
+**Validação:** `StratifiedGroupKFold`, 10 partições, **agrupadas por imagem**.
 
 Estratificado porque as classes são desbalanceadas — 107 quadrados contra 38
 corações. Sem estratificar, uma partição poderia ficar sem nenhum coração, e a
 medida daquela partição não significaria nada.
+
+Agrupado porque nove fotografias entraram duas vezes nas 300, coletadas em dois
+diretórios de formato distintos. Agrupar pela identidade da imagem é o que
+impede que as duas cópias de um mesmo par caiam uma no treino e outra no teste.
+
+Os números publicados — 0,570 ± 0,078 de acurácia e kappa 0,445 — vêm dessa
+execução agrupada:
+
+```bash
+python medir_rosto_sem_imagens_duplicadas.py --agrupado
+```
+
+A saída está em `resultados/medicao-sem-duplicatas/`, e o campo `validacao` do
+`agrupado--rotulo-validado--resumo.json` registra o protocolo exato.
+
+O script abaixo mede o mesmo artefato com `StratifiedKFold` simples, **sem
+agrupar**, e serve de comparação — não é de onde saem os números publicados:
 
 ```bash
 python medir_modelo_rosto_rotulagem_manual.py
